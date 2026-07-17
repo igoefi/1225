@@ -88,15 +88,11 @@
     dlgEffects: document.getElementById('dlgEffects'),
     dlgEffectsWrap: document.getElementById('dlgEffectsWrap'),
     dlgBody: document.getElementById('dlgBody'),
-    objectQuery: document.getElementById('objectQuery'),
-    objectQueryClear: document.getElementById('objectQueryClear'),
-    objectList: document.getElementById('objectList'),
-    objectApply: document.getElementById('objectApply'),
-    objectClear: document.getElementById('objectClear'),
     objectActive: document.getElementById('objectActive'),
-    objectMessage: document.getElementById('objectMessage')
+    objectClear: document.getElementById('objectClear')
   };
   var objectNames = [];
+  var OBJECT_EMPTY_TEXT = 'ОБЪЕКТЫ ВЫБИРАЮТСЯ ПОЛЬЗОВАТЕЛЕМ ЧЕРЕЗ ФУНКЦИЮ «ВСЁ ПО ОБЪЕКТУ»';
 
   var dlgCache = {};
   var choicesCache = {};
@@ -179,17 +175,6 @@
     return name.indexOf('obj_') === 0 ? name : '';
   }
 
-  function syncObjectUI(message, keepInput, isError) {
-    if (!keepInput) els.objectQuery.value = state.object || '';
-    els.objectActive.textContent = state.object || 'Все объекты';
-    els.objectActive.classList.toggle('on', !!state.object);
-    els.objectClear.disabled = !state.object;
-    var visibleMessage = message || '';
-    els.objectMessage.textContent = visibleMessage;
-    els.objectMessage.hidden = !visibleMessage;
-    els.objectMessage.classList.toggle('error', !!isError);
-  }
-
   function buildObjectList() {
     var seen = Object.create(null);
     for (var i = 0; i < DATA.length; i++) {
@@ -197,32 +182,28 @@
       if (name) seen[name] = true;
     }
     objectNames = Object.keys(seen).sort(function (a, b) { return a.localeCompare(b); });
-    els.objectList.innerHTML = objectNames.map(function (name) {
-      return '<option value="' + escapeHtml(name) + '"></option>';
-    }).join('');
     if (state.object && objectNames.indexOf(state.object) === -1) state.object = '';
     syncObjectUI();
   }
 
-  function setObjectFilter(name) {
+  function syncObjectUI() {
+    if (els.objectActive) {
+      els.objectActive.textContent = state.object || OBJECT_EMPTY_TEXT;
+      els.objectActive.classList.toggle('on', !!state.object);
+    }
+    if (els.objectClear) els.objectClear.disabled = !state.object;
+  }
+
+  function setObjectFilter(name, clearSearch) {
     state.object = name || '';
+    if (clearSearch) {
+      state.q = '';
+      els.q.value = '';
+    }
     syncObjectUI();
     applyFilter();
     var ts = document.querySelector('.table-scroll');
     if (ts) ts.scrollTop = 0;
-  }
-
-  function applyObjectInput() {
-    var value = els.objectQuery.value.trim();
-    if (!value) { setObjectFilter(''); return; }
-    var lower = value.toLowerCase();
-    var exact = objectNames.filter(function (name) { return name.toLowerCase() === lower; });
-    if (exact.length === 1) { setObjectFilter(exact[0]); return; }
-    var matches = objectNames.filter(function (name) { return name.toLowerCase().indexOf(lower) !== -1; });
-    if (matches.length === 1) { setObjectFilter(matches[0]); return; }
-    syncObjectUI(matches.length
-      ? 'Найдено объектов: ' + matches.length + '. Уточните имя и выберите вариант из списка.'
-      : 'Такого объекта нет в выбранной главе DELTARUNE.', true, true);
   }
 
   function buildMatcher() {
@@ -426,24 +407,6 @@
     applyFilter();
     els.q.focus();
   });
-  els.objectApply.addEventListener('click', applyObjectInput);
-  els.objectQueryClear.addEventListener('click', function () {
-    els.objectQuery.value = '';
-    setObjectFilter('');
-    els.objectQuery.focus();
-  });
-  els.objectClear.addEventListener('click', function () { setObjectFilter(''); });
-  els.objectQuery.addEventListener('change', function () {
-    var value = els.objectQuery.value.trim().toLowerCase();
-    if (objectNames.some(function (name) { return name.toLowerCase() === value; })) applyObjectInput();
-  });
-  els.objectQuery.addEventListener('input', function () {
-    if (!els.objectQuery.value.trim() && state.object) setObjectFilter('');
-  });
-  els.objectQuery.addEventListener('keydown', function (event) {
-    if (event.key === 'Enter') { event.preventDefault(); applyObjectInput(); }
-  });
-
   els.resetBtn.addEventListener('click', function () {
     els.q.value = '';
     state.q = '';
@@ -480,6 +443,7 @@
   bindChips(els.scopeChips, 'scope');
   bindChips(els.modeChips, 'mode');
   if (els.patchModeChips) bindChips(els.patchModeChips, 'mode');
+  if (els.objectClear) els.objectClear.addEventListener('click', function () { setObjectFilter(''); });
 
   if (els.flagCond) els.flagCond.addEventListener('input', function () {
     state.condFlags = els.flagCond.value.split(/[^\d]+/).map(Number).filter(function (n) { return n > 0; });
@@ -1916,15 +1880,20 @@
     document.body.style.overflow = '';
   }
 
-  els.tbody.addEventListener('click', function (e) {
-    var objBtn = e.target.closest('.obj-btn');
+  document.addEventListener('click', function (e) {
+    var target = e.target && e.target.nodeType === 1 ? e.target : e.target && e.target.parentElement;
+    var objBtn = target && target.closest('.obj-btn');
     if (objBtn) {
       e.preventDefault();
+      e.stopPropagation();
       var obj = objBtn.getAttribute('data-obj');
       if (!obj) return;
-      setObjectFilter(obj);
+      setObjectFilter(obj, true);
       return;
     }
+  }, true);
+
+  els.tbody.addEventListener('click', function (e) {
     var badge = e.target.closest('.dlg-btn');
     if (!badge) return;
     var tr = badge.closest('tr');

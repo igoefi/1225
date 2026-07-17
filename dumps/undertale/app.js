@@ -10,7 +10,6 @@
     cols: { a: true, b: true, c: true, d: true, e: true },
     mode: { case: false, word: false, regex: false, noUnused: false, noDup: false },
     object: '',
-    objectDraft: '',
     page: 1,
     perPage: 100,
     filtered: DATA
@@ -27,16 +26,12 @@
     perPage: document.getElementById('perPage'),
     tbody: document.getElementById('tbody'),
     pager: document.getElementById('pager'),
-    objectQuery: document.getElementById('objectQuery'),
-    objectQueryClear: document.getElementById('objectQueryClear'),
-    objectList: document.getElementById('objectList'),
-    objectApply: document.getElementById('objectApply'),
-    objectClear: document.getElementById('objectClear'),
     objectActive: document.getElementById('objectActive'),
-    objectMessage: document.getElementById('objectMessage'),
+    objectClear: document.getElementById('objectClear'),
     wallpaperToggle: document.getElementById('wallpaperToggle')
   };
   var objectNames = [];
+  var OBJECT_EMPTY_TEXT = 'ОБЪЕКТЫ ВЫБИРАЮТСЯ ПОЛЬЗОВАТЕЛЕМ ЧЕРЕЗ ФУНКЦИЮ «ВСЁ ПО ОБЪЕКТУ»';
 
   function setWallpaperDim(dimmed, saveChoice) {
     document.documentElement.classList.toggle('wallpaper-dim', dimmed);
@@ -78,15 +73,6 @@
     return key.replace(/(?:_\d+)+(?:_[A-Za-z])?$/, '');
   }
 
-  function syncObjectUI(message, keepInput, isError) {
-    if (!keepInput) els.objectQuery.value = state.object || state.objectDraft || '';
-    els.objectActive.textContent = state.object || 'Все объекты';
-    els.objectActive.classList.toggle('on', !!state.object);
-    els.objectClear.disabled = !state.object;
-    els.objectMessage.textContent = message || (state.object ? '' : 'Выберите объект из списка.');
-    els.objectMessage.classList.toggle('error', !!isError);
-  }
-
   function buildObjectList() {
     var seen = Object.create(null);
     DATA.forEach(function (row) {
@@ -94,31 +80,26 @@
       if (name) seen[name] = true;
     });
     objectNames = Object.keys(seen).sort(function (a, b) { return a.localeCompare(b); });
-    els.objectList.innerHTML = objectNames.map(function (name) {
-      return '<option value="' + escapeHtml(name) + '"></option>';
-    }).join('');
     if (state.object && objectNames.indexOf(state.object) === -1) state.object = '';
     syncObjectUI();
   }
 
-  function setObjectFilter(name) {
-    state.object = name || '';
-    state.objectDraft = state.object;
-    syncObjectUI();
-    applyFilter(true);
+  function syncObjectUI() {
+    if (els.objectActive) {
+      els.objectActive.textContent = state.object || OBJECT_EMPTY_TEXT;
+      els.objectActive.classList.toggle('on', !!state.object);
+    }
+    if (els.objectClear) els.objectClear.disabled = !state.object;
   }
 
-  function applyObjectInput() {
-    var value = els.objectQuery.value.trim();
-    if (!value) { setObjectFilter(''); return; }
-    var lower = value.toLowerCase();
-    var exact = objectNames.filter(function (name) { return name.toLowerCase() === lower; });
-    if (exact.length === 1) { setObjectFilter(exact[0]); return; }
-    var matches = objectNames.filter(function (name) { return name.toLowerCase().indexOf(lower) !== -1; });
-    if (matches.length === 1) { setObjectFilter(matches[0]); return; }
-    syncObjectUI(matches.length
-      ? 'Найдено объектов: ' + matches.length + '. Уточните имя и выберите вариант из списка.'
-      : 'Такого объекта нет в дампе UNDERTALE.', true, true);
+  function setObjectFilter(name, clearSearch) {
+    state.object = name || '';
+    if (clearSearch) {
+      state.q = '';
+      els.q.value = '';
+    }
+    syncObjectUI();
+    applyFilter(true);
   }
 
   function buildMatcher() {
@@ -295,12 +276,11 @@
       var on = !!state.mode[chip.getAttribute('data-mode')];
       chip.classList.toggle('on', on); chip.querySelector('input').checked = on;
     });
-    syncObjectUI();
   }
 
   function save() {
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ q:state.q, scope:state.scope, cols:state.cols, mode:state.mode, object:state.object, objectDraft:state.objectDraft, page:state.page, perPage:state.perPage }));
+      localStorage.setItem(STORE_KEY, JSON.stringify({ q:state.q, scope:state.scope, cols:state.cols, mode:state.mode, object:state.object, page:state.page, perPage:state.perPage }));
     } catch (_) {}
   }
 
@@ -316,7 +296,6 @@
       state.mode = Object.assign(state.mode, savedMode);
       delete state.mode.empty;
       state.object = saved.object || '';
-      state.objectDraft = saved.objectDraft || state.object;
       state.page = Number(saved.page) || 1;
       state.perPage = Number(saved.perPage) || 100;
     } catch (_) {}
@@ -338,10 +317,10 @@
     state.cols = { a:true, b:true, c:true, d:true, e:true };
     state.mode = { case:false, word:false, regex:false, noUnused:false, noDup:false };
     state.object = '';
-    state.objectDraft = '';
     state.page = 1;
     state.perPage = 100;
     syncUI();
+    syncObjectUI();
     applyFilter(true);
   });
   els.colChips.addEventListener('change', function (event) {
@@ -362,36 +341,18 @@
     state.mode[chip.getAttribute('data-mode')] = event.target.checked;
     syncUI(); applyFilter(true);
   });
-  els.tbody.addEventListener('click', function (event) {
-    var button = event.target.closest('.row-object-btn');
+  document.addEventListener('click', function (event) {
+    var target = event.target && event.target.nodeType === 1 ? event.target : event.target && event.target.parentElement;
+    var button = target && target.closest('.row-object-btn');
     if (!button) return;
+    event.preventDefault();
+    event.stopPropagation();
     var objectName = button.getAttribute('data-object');
     if (objectName) {
-      state.q = '';
-      els.q.value = '';
-      setObjectFilter(objectName);
+      setObjectFilter(objectName, true);
     }
-  });
-  els.objectApply.addEventListener('click', applyObjectInput);
-  els.objectQueryClear.addEventListener('click', function () {
-    els.objectQuery.value = '';
-    state.objectDraft = '';
-    setObjectFilter('');
-    els.objectQuery.focus();
-  });
-  els.objectClear.addEventListener('click', function () { setObjectFilter(''); });
-  els.objectQuery.addEventListener('change', function () {
-    var value = els.objectQuery.value.trim().toLowerCase();
-    if (objectNames.some(function (name) { return name.toLowerCase() === value; })) applyObjectInput();
-  });
-  els.objectQuery.addEventListener('input', function () {
-    state.objectDraft = els.objectQuery.value;
-    if (!els.objectQuery.value.trim() && state.object) setObjectFilter('');
-    else save();
-  });
-  els.objectQuery.addEventListener('keydown', function (event) {
-    if (event.key === 'Enter') { event.preventDefault(); applyObjectInput(); }
-  });
+  }, true);
+  if (els.objectClear) els.objectClear.addEventListener('click', function () { setObjectFilter(''); });
   els.perPage.addEventListener('change', function () { state.perPage = Number(els.perPage.value) || 100; state.page = 1; render(); save(); });
   els.pager.addEventListener('click', function (event) {
     var button = event.target.closest('[data-page]');

@@ -96,23 +96,17 @@
     .err { display:none; margin-top:12px; padding:10px 14px; color:#000; background:var(--yellow); border:3px solid #000; }
     .object-filter { margin-top:16px; padding:14px; border:2px solid #315775; background:rgba(2,10,24,.76); }
     .object-filter-title { display:flex; align-items:center; gap:10px; flex-wrap:wrap; color:#9ebbd1; font-size:13px; text-transform:uppercase; letter-spacing:.1em; }
-    .object-active { color:#d8edf8; text-transform:none; letter-spacing:0; }
-    .object-active.on { color:#75f4df; text-shadow:0 0 9px rgba(85,229,255,.35); }
     .object-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px; }
-    .object-field { display:flex; align-items:center; flex:1 1 360px; min-width:220px; height:46px; border:2px solid #376c8d; background:rgba(2,10,25,.88); }
-    .object-field>span { padding:0 11px; color:#75f4df; font-family:'UTBold',monospace; }
-    .object-field input { width:100%; min-width:0; height:100%; padding:0 12px; border:0; border-left:1px solid #315775; outline:0; background:transparent; color:#fff; font-size:17px; }
-    .object-field:focus-within { border-color:#69eaff; box-shadow:0 0 15px rgba(85,229,255,.25); }
-    .object-query-clear { display:grid; place-items:center; flex:0 0 31px; width:31px; height:31px; margin-right:6px; padding:0; border:2px solid #ff5b6d; border-radius:50%; background:#310814; color:#fff; cursor:pointer; font-size:0; line-height:0; box-shadow:0 0 10px rgba(255,66,91,.35); }
-    .object-query-clear::before { content:"×"; display:grid; place-items:center; width:100%; height:100%; font:20px/1 Arial,sans-serif; transform:translateY(-.5px); }
-    .object-query-clear:hover,.object-query-clear:focus { outline:none; background:#ff5368; border-color:#fff; color:#07101d; box-shadow:0 0 15px rgba(255,83,104,.7); }
-    .object-btn { min-height:46px; padding:7px 13px; border:2px solid #55768e; background:rgba(2,10,25,.9); color:#d7e9f3; cursor:pointer; font-family:'UTBold',monospace; }
-    .object-btn.primary { color:#75f4df; border-color:#75f4df; }
-    .object-btn:hover { color:#03101c; background:#e9f9ff; border-color:#e9f9ff; }
-    .object-btn.primary:hover { background:#75f4df; border-color:#75f4df; }
-    .object-btn:disabled { opacity:.42; cursor:default; color:#55768e; background:rgba(2,10,25,.9); border-color:#55768e; }
-    .object-message { margin-top:9px; color:#7898ae; font-size:14px; }
-    .object-message.error { color:#ff7e8b; }
+    .object-field { display:flex; align-items:center; flex:1 1 360px; min-width:220px; min-height:46px; border:2px solid #376c8d; background:rgba(2,10,25,.88); }
+    .object-field>span:first-child { align-self:stretch; display:flex; align-items:center; padding:0 11px; color:#698aa4; font-family:'UTBold',monospace; border-right:1px solid #315775; }
+    .object-active { flex:1 1 auto; min-width:0; padding:11px 12px; color:#698aa4; text-transform:none; letter-spacing:0; overflow-wrap:anywhere; }
+    .object-active.on { color:#75f4df; text-shadow:0 0 9px rgba(85,229,255,.35); }
+    .object-field:has(.object-active.on) { border-color:#69eaff; box-shadow:0 0 15px rgba(85,229,255,.25); }
+    .object-field:has(.object-active.on)>span:first-child { color:#75f4df; }
+    .object-clear { display:grid; place-items:center; flex:0 0 31px; width:31px; height:31px; margin-right:6px; padding:0; border:2px solid #ff5b6d; border-radius:50%; background:#310814; color:#fff; cursor:pointer; font-size:0; line-height:0; box-shadow:0 0 10px rgba(255,66,91,.35); }
+    .object-clear::before { content:"×"; display:grid; place-items:center; width:100%; height:100%; font:20px/1 Arial,sans-serif; transform:translateY(-.5px); }
+    .object-clear:hover,.object-clear:focus { outline:none; background:#ff5368; border-color:#fff; color:#07101d; box-shadow:0 0 15px rgba(255,83,104,.7); }
+    .object-clear:disabled { opacity:.35; cursor:default; color:#55768e; background:rgba(2,10,25,.9); border-color:#55768e; box-shadow:none; }
     .meta-row { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin:22px 0 12px; }
     .count { font-size:19px; }
     .count b { color:var(--yellow); font-weight:normal; }
@@ -450,14 +444,10 @@
       <button class="btn" id="resetBtn" type="button">Сброс</button>
     </div>
     <div class="object-filter">
-      <div class="object-filter-title">По объекту: <span class="object-active" id="objectActive">Все объекты</span></div>
+      <div class="object-filter-title">По объекту</div>
       <div class="object-controls">
-        <div class="object-field"><span>OBJ</span><input id="objectQuery" type="text" list="objectList" placeholder="Найдите и выберите объект…" autocomplete="off" spellcheck="false" aria-label="Поиск объекта"><button class="object-query-clear" id="objectQueryClear" type="button" title="Очистить объект" aria-label="Очистить объект">×</button></div>
-        <datalist id="objectList"></datalist>
-        <button class="object-btn primary" id="objectApply" type="button">Показать объект</button>
-        <button class="object-btn" id="objectClear" type="button" disabled>Все объекты</button>
+        <div class="object-field"><span>OBJ</span><span class="object-active" id="objectActive">ОБЪЕКТЫ ВЫБИРАЮТСЯ ПОЛЬЗОВАТЕЛЕМ ЧЕРЕЗ ФУНКЦИЮ «ВСЁ ПО ОБЪЕКТУ»</span><button class="object-clear" id="objectClear" type="button" title="Очистить объект" aria-label="Очистить объект" disabled></button></div>
       </div>
-      <div class="object-message" id="objectMessage">Выберите объект из списка. Основной поиск выше затем ищет только внутри него.</div>
     </div>
     <div class="opt-row">
       <div class="opt-group">
@@ -527,6 +517,6 @@
 </main>
 
 <script src="dump.js?v=20260714-teams1"></script>
-<script src="app.js?v=20260715-wallpaper1"></script>
+<script src="app.js?v=20260717-object-row3"></script>
 </body>
 </html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2b1638">
+  <script>try{if(localStorage.getItem('voice-compare-wallpaper-dim-v1')==='1')document.documentElement.classList.add('wallpaper-dim')}catch(_){}</script>
+  <title>Дамп озвучек — DELTARUNE</title>
+  <meta name="description" content="">
+  <link rel="preload" href="../../save-editor/fonts/8bitoperator_jve_v2_01.ttf" as="font" type="font/ttf" crossorigin>
+  <style>
+    @font-face{font-family:DTMBody;src:url('../../save-editor/fonts/8bitoperator_jve_v2_01.ttf') format('truetype');font-display:swap}
+    @font-face{font-family:DTMBold;src:url('../../save-editor/fonts/8bitOperatorPlus-Bold.ttf') format('truetype');font-display:swap}
+    @font-face{font-family:DTMMono;src:url('../../save-editor/fonts/PixelOperatorMono.woff2') format('woff2');font-display:swap}
+    :root{--bg:#180d22;--box:#1d1028;--line:#d8c4e8;--text:#fff8ff;--dim:#c9b9d3;--yellow:#bfffe8;--cyan:#a9f7ed;--jp:#e3b9ff;--pink:#ff9ac7;--green:#bff4c9;--soul:#ff5c91;--purple:#a96fc1;--deep:#160b20}
+    *{box-sizing:border-box}
+    html{background:var(--bg)}
+    html,body{min-height:100%;margin:0;color:var(--text);font-family:DTMBody,monospace;-webkit-font-smoothing:none}
+    body{position:relative;background:transparent}
+    body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('../../assets/images/voice-compare/voice-wallpaper.png') center center/cover no-repeat;filter:none;transform:scale(1.002);transition:filter .34s ease}
+    body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(31,14,43,.24),rgba(19,8,28,.58) 58%,rgba(12,5,18,.76)),radial-gradient(circle at 50% 28%,rgba(196,126,194,.12),transparent 48%);pointer-events:none;opacity:0;transition:opacity .34s ease}
+    html.wallpaper-dim body::before{filter:saturate(1.08) brightness(.78)}
+    html.wallpaper-dim body::after{opacity:1}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit;color:inherit}
+    *{scrollbar-width:thin;scrollbar-color:#9d68ad #1a0c25}
+    .site-nav{width:100%;background:rgba(31,14,43,.96);position:relative;z-index:60;font-family:DTMBold,monospace;font-size:18px;border-bottom:4px solid #d6bce3;box-shadow:0 5px 18px rgba(18,6,27,.55)}
+    .site-nav ul{display:flex;align-items:center;justify-content:center;gap:16px;min-height:48px;width:min(100%,672px);margin:0 auto;padding:0;list-style:none}
+    .site-nav a{display:inline-block;white-space:nowrap;padding:0 8px;color:#fff;text-transform:uppercase;text-shadow:2px 2px 0 #000}
+    .site-nav a:hover,.site-nav a.current{color:var(--yellow);text-shadow:2px 2px 0 #2d1439,0 0 10px rgba(191,255,232,.32)}
+    .wrap{max-width:1380px;margin:0 auto;padding:26px 16px 72px}
+    .box{background:rgba(24,11,34,.91);border:4px solid var(--line);box-shadow:0 0 0 3px rgba(42,19,54,.96),0 10px 28px rgba(13,4,20,.58),inset 0 0 28px rgba(123,72,139,.08);backdrop-filter:blur(4px);padding:18px 20px}
+    .box+.box{margin-top:20px}
+    .hero{display:flex;align-items:center;gap:18px}
+    .wallpaper-toggle{margin-left:auto;min-height:42px;padding:7px 13px;border:2px solid var(--yellow);background:rgba(23,10,32,.88);color:var(--yellow);font-family:DTMBold,monospace;font-size:13px;cursor:pointer;box-shadow:none;transition:color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease}
+    .wallpaper-toggle:hover,.wallpaper-toggle:focus{outline:none;background:var(--yellow);color:#25112e}
+    .wallpaper-toggle:active{transform:scale(.97)}
+    .wallpaper-toggle[aria-pressed="true"]{color:var(--pink);border-color:var(--pink);background:rgba(49,14,43,.9);box-shadow:0 0 13px rgba(255,154,199,.22)}
+    .soul{width:34px;height:32px;flex:0 0 auto;background:var(--pink);-webkit-mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat;mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat;filter:drop-shadow(0 0 8px rgba(255,154,199,.78));animation:pulse 1.4s ease-in-out infinite}
+    @keyframes pulse{50%{transform:scale(1.14)}}
+    h1{margin:0;font-weight:normal;font-size:42px;line-height:1;text-shadow:3px 3px 0 #3d1d49,0 0 16px rgba(169,247,237,.23)}
+    .sub{margin-top:8px;color:var(--yellow);font-size:18px}.sub b{color:var(--dim);font-weight:normal}
+    .panel-title{color:var(--yellow);font-size:15px;text-transform:uppercase;letter-spacing:.14em;margin-bottom:12px}
+    .game-switch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.game-switch .label{font-size:17px;color:var(--dim);margin-right:4px}
+    .game-link{display:inline-flex;min-height:44px;align-items:center;padding:7px 14px;border:3px solid #684d78;background:rgba(12,5,18,.6);font-family:DTMBold,monospace;font-size:16px}
+    .game-link:hover{border-color:#fff}.game-link.deltarune{color:var(--cyan)}.game-link.undertale{color:#ff8ba7}.game-link.voices.current{color:#25112e;border-color:var(--yellow);background:var(--yellow);box-shadow:0 0 16px rgba(191,255,232,.32)}
+    .search-row{display:flex;gap:12px;align-items:center}.search-field{display:flex;align-items:center;flex:1;min-width:0;height:50px;border:3px solid #b996ca;background:rgba(10,4,15,.78);padding:0 12px}.search-field:focus-within{border-color:var(--yellow);box-shadow:0 0 13px rgba(191,255,232,.25)}
+    .search-field>span{width:20px;height:18px;flex:0 0 auto;margin-right:10px;background:var(--pink);-webkit-mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat;mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(0 0 4px rgba(255,154,199,.7))}.search-field input{width:100%;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:20px}.search-field input::placeholder{color:#737b8e}
+    .clear{border:0;background:transparent;color:var(--dim);cursor:pointer;font-size:25px}.clear:hover{color:var(--soul)}
+    .voice-filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}.russian-filter{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:7px 12px;border:2px solid #765584;background:rgba(18,8,26,.88);color:var(--dim);font-family:DTMBold,monospace;font-size:14px;cursor:pointer;transition:color .14s,border-color .14s,background .14s,box-shadow .14s}.russian-filter:hover,.russian-filter:focus{outline:none;color:var(--pink);border-color:var(--pink)}.russian-filter[aria-pressed="true"]{color:#25112e;border-color:var(--pink);background:var(--pink);box-shadow:0 0 12px rgba(255,154,199,.3)}.russian-filter-icon{width:17px;height:15px;flex:0 0 auto;background:currentColor;-webkit-mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat;mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat;image-rendering:pixelated}
+    .speed-panel,.volume-panel{margin-top:14px;padding:13px;border:2px solid #765584;background:rgba(18,8,26,.82);box-shadow:inset 0 0 18px rgba(151,91,165,.08)}.volume-panel{margin-top:10px}.speed-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;color:var(--dim);font-size:14px;text-transform:uppercase;letter-spacing:.08em}.speed-head strong{display:none}.speed-body{display:grid;grid-template-columns:auto minmax(190px,1fr) auto;align-items:center;gap:12px}.speed-presets{display:flex;gap:6px;flex-wrap:wrap}.speed-preset{min-width:55px;height:34px;padding:0 8px;border:2px solid #795d88;background:#12081a;color:var(--dim);cursor:pointer;font-family:DTMBold,monospace}.speed-preset:hover,.speed-preset.on{color:#25112e;border-color:var(--yellow);background:var(--yellow);box-shadow:0 0 11px rgba(191,255,232,.25)}.speed-slider,.volume-slider{width:100%;accent-color:var(--yellow);cursor:pointer}.speed-number-wrap,.volume-number-wrap{display:flex;align-items:center;height:38px;border:2px solid #8c6a9b;background:#100718;padding:0 9px;color:var(--yellow)}.speed-number,.volume-number{width:58px;border:0;outline:0;background:transparent;text-align:right;color:#fff;font-size:18px}.speed-number-wrap:focus-within,.volume-number-wrap:focus-within{border-color:var(--yellow);box-shadow:0 0 10px rgba(191,255,232,.2)}.volume-body{display:grid;grid-template-columns:minmax(190px,1fr) auto;align-items:center;gap:12px}
+    .meta{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;color:var(--dim);font-size:16px}.meta b{color:var(--yellow);font-weight:normal}.team-mark{color:var(--pink)}
+    .table-box{padding:0;overflow:hidden}.table-scroll{overflow:auto;max-height:calc(100vh - 90px)}
+    table{width:100%;border-collapse:collapse;table-layout:fixed;background:rgba(12,5,18,.92)}th,td{border:1px solid #513b5e;padding:12px 14px;text-align:left;vertical-align:middle}th{position:sticky;top:0;z-index:3;width:var(--content-column-width,24%);background:#321c3e;border-bottom:3px solid var(--line);font-family:DTMBold,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:16px;box-shadow:0 4px 12px rgba(10,3,15,.35)}th:nth-child(1){width:var(--object-column-width,28%);color:var(--green)}th:nth-child(2){color:var(--cyan)}th:nth-child(3){color:var(--jp)}th.team-header{color:var(--pink)}
+    tbody tr:hover{background:rgba(120,70,137,.17)}.sound-id{font-family:DTMMono,monospace;color:var(--green);font-size:14px;overflow-wrap:anywhere}.shared-track{display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:6px 9px;border:2px dashed #735d80;background:rgba(23,12,31,.74);color:#b9a8c4;font-family:DTMMono,monospace;font-size:12px;text-align:center;line-height:1.25}.shared-track span{color:var(--jp);font-size:16px}.team-missing{display:grid;place-items:center;min-height:42px;color:#806e8b;font-family:DTMMono,monospace;font-size:18px}.team-track-stack{display:grid;gap:8px}.team-track-entry{min-width:0}.team-track-id{display:block;margin:0 0 4px;color:var(--pink);font-family:DTMMono,monospace;font-size:10px;overflow-wrap:anywhere}
+    .audio-player{--player-accent:var(--cyan);display:grid;grid-template-columns:34px minmax(70px,1fr) 76px 30px;align-items:center;gap:6px;min-height:42px;padding:4px 6px;border:2px solid #62496f;background:rgba(17,7,24,.9);transition:border-color .12s,background .12s,box-shadow .12s}.audio-player.japanese{--player-accent:var(--jp)}.audio-player.team{--player-accent:var(--pink)}.audio-player:hover{border-color:#a078ae}.audio-player.playing{border-color:var(--player-accent);background:#25132f;box-shadow:0 0 11px color-mix(in srgb,var(--player-accent) 25%,transparent)}.audio-player.error{border-color:#ff6c82}.player-btn{display:grid;place-items:center;width:100%;height:30px;padding:0;border:2px solid #765985;background:#110718;color:#e0d4e5;cursor:pointer;font-family:DTMBold,monospace;line-height:1}.player-btn:hover{color:#25112e;border-color:var(--player-accent);background:var(--player-accent)}.player-toggle{font-size:14px;color:var(--player-accent)}.player-seek{width:100%;height:18px;margin:0;appearance:none;background:transparent;cursor:pointer}.player-seek::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--player-accent) 0 var(--seek,0%),#5c4866 var(--seek,0%) 100%)}.player-seek::-webkit-slider-thumb{appearance:none;width:11px;height:15px;margin-top:-5px;border:2px solid #24102e;background:var(--player-accent)}.player-seek::-moz-range-track{height:4px;background:#5c4866}.player-seek::-moz-range-progress{height:4px;background:var(--player-accent)}.player-seek::-moz-range-thumb{width:9px;height:13px;border:2px solid #24102e;border-radius:0;background:var(--player-accent)}.player-time{white-space:nowrap;text-align:center;color:#c9b9d3;font-family:DTMMono,monospace;font-size:12px}.player-download{display:grid;place-items:center;width:30px;height:30px;border:2px solid #765985;background:#110718;color:var(--player-accent);font-family:DTMBold,monospace;font-size:20px;line-height:1;text-decoration:none}.player-download:hover,.player-download:focus{outline:none;border-color:var(--player-accent);background:var(--player-accent);color:#25112e}.player-download span{transform:translateY(-1px)}.audio-player audio{display:none}
+    .empty{padding:30px;text-align:center;color:var(--dim);font-size:20px}
+    @media(min-width:761px){table.many-teams .audio-player{grid-template-columns:30px minmax(38px,1fr) 58px 28px;gap:3px;padding:3px}table.many-teams .player-time{font-size:10px}table.many-teams .player-download{width:28px}table.many-teams th,table.many-teams td{padding-left:9px;padding-right:9px}}
+    @media(max-width:1040px){.audio-player{grid-template-columns:32px minmax(55px,1fr) 68px 30px;gap:4px;padding:4px}.player-time{font-size:11px}}
+    @media(max-width:760px){.site-nav ul{height:auto;flex-wrap:wrap;row-gap:3px;padding:6px}.site-nav a{font-size:14px}.wrap{padding:16px 8px 50px}.box{padding:14px;border-width:3px}.hero{align-items:flex-start;flex-wrap:wrap}.wallpaper-toggle{width:100%;margin-left:0}.soul{width:27px;height:25px}h1{font-size:28px;line-height:1.12}.sub{font-size:15px}.game-switch .label{width:100%}.game-link{flex:1 1 130px;justify-content:center}.search-row{display:block}.speed-body{grid-template-columns:1fr}.speed-presets{justify-content:space-between}.speed-preset{flex:1 1 52px}.speed-number-wrap{width:100%;justify-content:center}.table-box{border:0;background:transparent;box-shadow:none}.table-scroll{overflow:visible;max-height:none}table,tbody{display:block}thead{display:none}tr{display:block;margin-bottom:12px;border:3px solid #fff;background:#000}td{display:block;width:100%;border:0;border-bottom:1px solid #28303e;padding:10px}td::before{display:block;margin-bottom:7px;font-family:DTMBold,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em}td:nth-child(1)::before{content:'Объект';color:var(--green)}td:nth-child(2)::before{content:'Оригинал English';color:var(--cyan)}td:nth-child(3)::before{content:'Оригинал 日本語';color:var(--jp)}.team-cell::before{content:attr(data-label)!important;color:var(--pink)!important}.audio-player{grid-template-columns:36px minmax(70px,1fr) 76px 32px}.meta{font-size:14px}}
+    @media(max-width:760px){.volume-body{grid-template-columns:1fr}.volume-number-wrap{width:100%;justify-content:center}}
+    .game-link{opacity:.52;filter:saturate(.55);border-color:#6a5674;background:rgba(12,5,18,.62);box-shadow:none}
+    .game-link.deltarune{color:#fff;border-color:#766a7d;background:rgba(16,8,22,.7);box-shadow:none}
+    .game-link.undertale{color:#ff8ba7;border-color:#754d61;background:rgba(25,7,17,.66);box-shadow:none}
+    .game-link.combined{gap:7px;color:#fff;border-color:transparent;border-image:linear-gradient(90deg,#58dbe7,#ff626a) 1;background:linear-gradient(90deg,rgba(20,85,91,.3),rgba(82,18,23,.32));box-shadow:none}
+    .game-link.combined::before{content:"";width:14px;height:13px;flex:0 0 auto;background:linear-gradient(90deg,#58dbe7 0 50%,#ff626a 50% 100%);-webkit-mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat;mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat}
+    .game-link.voices{color:#ffe14d;border-color:#756b3b;background:rgba(26,23,5,.66);box-shadow:none}
+    .game-link:hover{opacity:.82;filter:none;border-color:currentColor;box-shadow:none}
+    .game-link.deltarune:hover{color:#fff}.game-link.undertale:hover{color:#ff8ba7}.game-link.combined:hover{color:#fff}.game-link.voices:hover{color:#ffe14d}
+    .game-link.current{opacity:1;filter:none;border-color:currentColor}
+    .game-link.deltarune.current{color:#fff;background:#25142f;box-shadow:0 0 16px rgba(255,255,255,.42)}
+    .game-link.undertale.current{color:#ff8ba7;background:#321020;box-shadow:0 0 16px rgba(255,139,167,.4)}
+    .game-link.combined.current{color:#fff;background:linear-gradient(90deg,rgba(20,85,91,.48),rgba(82,18,23,.5));box-shadow:-4px 0 12px rgba(88,219,231,.24),4px 0 12px rgba(255,98,106,.26)}
+    .game-link.voices.current{color:#ffe14d;border-color:#ffe14d;background:#2d2a02;box-shadow:0 0 17px rgba(255,225,77,.42)}
+    .chapter-pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.chapter-pick label{font-size:17px;color:var(--dim)}.chapter-pick select{min-width:230px;height:46px;padding:0 14px;border:3px solid #8c6a9b;outline:none;background:#100718;color:#fff;font-family:DTMBold,monospace;font-size:18px;cursor:pointer}.chapter-pick select:hover,.chapter-pick select:focus{border-color:#ffe14d;box-shadow:0 0 12px rgba(255,225,77,.22)}
+  </style>
+<link rel="stylesheet" href="../../assets/css/dump-switch.css?v=20260715-2">
+  <script>(function(d){var de=d.documentElement;de.classList.add('pt-anim');function h(){de.classList.add('pt-loaded')}if(d.readyState==='complete')setTimeout(h,1000);else addEventListener('load',function(){setTimeout(h,1000)});setTimeout(h,6000)})(document);</script>
+  <style id="pt-style">html.pt-anim::before{content:"";position:fixed;inset:0;z-index:2147483600;background:#0c0a14;opacity:1;transition:opacity .45s ease}html.pt-anim.pt-loaded::before{opacity:0;pointer-events:none}#pt-gif{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483601;width:135px;height:135px;object-fit:contain;image-rendering:pixelated;pointer-events:none;opacity:1;transition:opacity .45s ease}html.pt-anim.pt-loaded #pt-gif{opacity:0}html.pt-anim.pt-gone::before,html.pt-anim.pt-gone #pt-gif{display:none}</style>
+  <script src="../../assets/js/page-loader-gifs.js?v=20260717-5"></script>
+  <script src="../../assets/js/page-transition.js?v=20260717-5" defer></script>
+<link rel="stylesheet" href="../../assets/css/section-nav.css?v=20260717-2">
+</head>
+<body>
+<nav class="dess-section-nav dess-section-nav--voice" aria-label="Разделы">
+  <div class="dess-section-nav__inner">
+    <a class="dess-section-nav__home" href="../../home.html">Главная</a>
+    <a href="../deltarune/deltarune.html" aria-current="page">Дамп текста</a>
+    <a href="../../save-editor/editor.html">Редактор сохранений</a>
+    <a href="../../about.html">О проекте</a>
+  </div>
+</nav>
+  <main class="wrap">
+    <section class="box hero"><span class="soul" aria-hidden="true"></span><div><h1>ДАМП ОЗВУЧЕК</h1><div class="sub">DELTARUNE · <b id="heroChapter">ГЛАВА 5</b></div></div><button class="wallpaper-toggle" id="wallpaperToggle" type="button" aria-pressed="false">Затемнить обои</button></section>
+    <section class="box"><div class="panel-title">Дамп</div><div class="game-switch"><span class="label">Выберите дамп:</span><a class="game-link deltarune" href="../deltarune/deltarune.html">DELTARUNE</a><a class="game-link undertale" href="../undertale/undertale.html">UNDERTALE</a><a class="game-link combined" href="../combined/combined.html">DELTARUNE X UNDERTALE</a><a class="game-link voices current" href="voices.html" aria-current="page">ОЗВУЧКИ</a></div></section>
+    <section class="box chapter-box"><div class="panel-title">Глава</div><div class="chapter-pick"><label for="voiceChapter">Выберите дамп главы:</label><select id="voiceChapter" aria-label="Глава DELTARUNE"><option value="1">Глава 1</option><option value="2">Глава 2</option><option value="3">Глава 3</option><option value="4">Глава 4</option><option value="5" selected>Глава 5</option></select></div></section>
+    <section class="box"><div class="panel-title">Поиск объекта</div><div class="search-row"><label class="search-field"><span aria-hidden="true"></span><input id="query" type="text" placeholder="Введите имя звукового объекта…" autocomplete="off" spellcheck="false"><button class="clear" id="clear" type="button" title="Очистить" aria-label="Очистить">×</button></label></div><div class="voice-filters"><button class="russian-filter" id="russianOnly" type="button" aria-pressed="false"><span class="russian-filter-icon" aria-hidden="true"></span>Показывать лишь с наличием русской озвучки</button></div><div class="speed-panel"><div class="speed-head"><span>Скорость воспроизведения</span><strong id="speedValue">1×</strong></div><div class="speed-body"><div class="speed-presets" id="speedPresets"><button class="speed-preset" type="button" data-speed="0.25">0,25×</button><button class="speed-preset" type="button" data-speed="0.35">0,35×</button><button class="speed-preset" type="button" data-speed="0.5">0,5×</button><button class="speed-preset" type="button" data-speed="0.75">0,75×</button><button class="speed-preset on" type="button" data-speed="1">1×</button></div><input class="speed-slider" id="speedSlider" type="range" min="0.1" max="2" step="0.01" value="1" aria-label="Скорость воспроизведения"><label class="speed-number-wrap"><input class="speed-number" id="speedNumber" type="text" inputmode="decimal" value="1" aria-label="Введите скорость"><span>×</span></label></div></div></section>
+    <section class="box meta"><span id="count">Загрузка…</span></section>
+    <section class="box table-box"><div class="table-scroll"><table id="voiceTable"><thead><tr id="headerRow"><th>Объект</th><th>Оригинал English</th><th>Оригинал 日本語</th></tr></thead><tbody id="rows"><tr><td class="empty" colspan="3">Загрузка аудиообъектов…</td></tr></tbody></table></div></section>
+  </main>
+  <script src="tracks-ch1.js?v=20260715-teams2"></script>
+  <script src="tracks-ch2.js?v=20260715-1"></script>
+  <script src="tracks-ch3.js?v=20260715-teams2"></script>
+  <script src="tracks-ch4.js?v=20260715-teams2"></script>
+  <script src="tracks-ch5.js?v=20260714-1"></script>
+  <script src="app.js?v=20260715-russianfilter1"></script>
+</body>
+</html>

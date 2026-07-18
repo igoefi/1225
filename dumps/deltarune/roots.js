@@ -1868,15 +1868,17 @@
       els.dlgBody.innerHTML = '<div class="dlg-note">Эта строка не входит в реконструированный диалог (системная/служебная строка, меню или текст без кода в этой главе).</div>' + singleLineHTML(key);
     }
     els.dlgModal.hidden = false;
+    document.body.classList.add('dialog-open');
     document.body.style.overflow = 'hidden';
     setTimeout(function () {
       var h = els.dlgBody.querySelector('.dlg-line.here');
-      if (h) h.scrollIntoView({ block: 'center' });
+      if (h) els.dlgBody.scrollTop = Math.max(0, h.offsetTop - (els.dlgBody.clientHeight - h.offsetHeight) / 2);
     }, 0);
   }
 
   function closeDialog() {
     els.dlgModal.hidden = true;
+    document.body.classList.remove('dialog-open');
     document.body.style.overflow = '';
   }
 

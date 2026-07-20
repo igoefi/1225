@@ -3,6 +3,8 @@
   const BASE_H = 480;
   const LAST_ROUTE_KEY = 'dess1225:last-route';
   const CHAPTER_TRANSITION_KEY = 'dess1225:chapter-transition';
+  const SOUND_MUTED_KEY = 'dess1225:sound-muted';
+  const MASTER_VOLUME = 0.5;
   const CHAPTERS = [
     { number: 1, icon: 1, title: 'Редактор сохранений', route: 'save-editor/editor.html' },
     { number: 2, icon: 2, title: 'Дамп текста', route: 'dumps/deltarune/deltarune.html' },
@@ -33,6 +35,7 @@
   let snapshot = null;
   let drone = null;
   let audioUnlockArmed = false;
+  let soundMuted = false;
   let lastTime = performance.now();
   let accumulator = 0;
   let viewWidth = BASE_W;
@@ -61,11 +64,30 @@
     });
   };
 
+  const readSoundMuted = () => {
+    try {
+      return localStorage.getItem(SOUND_MUTED_KEY) === '1';
+    } catch {
+      return false;
+    }
+  };
+
+  const writeSoundMuted = () => {
+    try {
+      localStorage.setItem(SOUND_MUTED_KEY, soundMuted ? '1' : '0');
+    } catch {}
+  };
+
+  const applyDroneVolume = () => {
+    if (drone) drone.volume = soundMuted ? 0 : 0.42 * MASTER_VOLUME;
+  };
+
   const playSound = (name, volume = 0.7) => {
+    if (soundMuted) return;
     const source = sounds[name];
     if (!source) return;
     const audio = source.cloneNode();
-    audio.volume = volume;
+    audio.volume = Math.max(0, Math.min(1, volume * MASTER_VOLUME));
     audio.play().catch(() => {});
   };
 
@@ -91,13 +113,14 @@
   }
 
   function startDrone() {
-    if (drone || !sounds.drone) return;
-    drone = sounds.drone.cloneNode();
-    drone.loop = true;
-    drone.volume = 0.42;
-    drone.play().then(disarmAudioUnlock).catch(() => {
-      drone.pause();
-      drone = null;
+    if (soundMuted || drone || !sounds.drone) return;
+    const audio = sounds.drone.cloneNode();
+    drone = audio;
+    audio.loop = true;
+    applyDroneVolume();
+    audio.play().then(disarmAudioUnlock).catch(() => {
+      audio.pause();
+      if (drone === audio) drone = null;
       armAudioUnlock();
     });
   }
@@ -107,6 +130,17 @@
     if (!drone) return;
     drone.pause();
     drone = null;
+  };
+
+  const toggleSound = () => {
+    soundMuted = !soundMuted;
+    writeSoundMuted();
+    if (soundMuted) {
+      stopDrone();
+    } else {
+      startDrone();
+      playSound('select', 0.8);
+    }
   };
 
   const readLastRoute = () => {
@@ -164,6 +198,9 @@
 
   const rowY = index => -10 + index * 60 + slide;
   const footerY = () => viewHeight - 70;
+  const footerLineY = () => footerY() + 30;
+  const soundButtonRect = () => ({ x: viewWidth - 160 + slide, y: footerLineY() - 11, w: 144, h: 28 });
+  const controlsTextX = () => contentX + 174 + slide;
 
   const drawHeart = (x, y) => {
     const heart = images.heart;
@@ -231,16 +268,28 @@
     });
 
     const footerTop = footerY();
+    const lineY = footerLineY();
     setFont(12);
     ctx.fillStyle = '#808080';
-    ctx.fillText('(C) Toby Fox 2018-2025', contentX + 16, footerTop + 24);
-    ctx.fillText('DELTARUNE v17', contentX + 16, footerTop + 40);
+    ctx.fillText('(C) Toby Fox 2018-2025', contentX + 16, lineY);
+    ctx.fillText('DELTARUNE v17', contentX + 16, lineY + 16);
     setFont(13);
     ctx.fillStyle = '#808080';
     ctx.textAlign = 'right';
     const current = CHAPTERS[selected];
-    ctx.fillText(`ГЛАВА ${current.number} / ${current.title}`, contentX + 624, footerTop + 30);
+    ctx.fillText(`ГЛАВА ${current.number} / ${current.title}`, viewWidth - 176, lineY);
     ctx.textAlign = 'left';
+    setFont(10);
+    ctx.fillStyle = '#808080';
+    ctx.fillText('WASD / СТРЕЛКИ — ВЫБОР · E / Z / ENTER — ПОДТВЕРДИТЬ', controlsTextX(), lineY);
+    ctx.fillText('Q / C — ОТМЕНИТЬ · МЫШЬ', controlsTextX(), lineY + 14);
+    const soundRect = soundButtonRect();
+    ctx.strokeStyle = soundMuted ? '#808080' : '#ffff00';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(soundRect.x, soundRect.y, soundRect.w, soundRect.h);
+    setFont(13);
+    ctx.fillStyle = soundMuted ? '#808080' : '#ffff00';
+    ctx.fillText(soundMuted ? 'ЗВУК ВЫКЛ' : 'ЗВУК ВКЛ', soundRect.x + 14, soundRect.y + 7);
     ctx.globalAlpha = 1;
     if (noticeOpen) drawNotice();
   };
@@ -318,21 +367,35 @@
     playSound('menumove', 0.55);
   };
 
-  const normalizeKey = key => {
+  const normalizeKey = event => {
+    const key = event.key;
+    const code = event.code;
+    if (code === 'ArrowUp' || code === 'KeyW') return 'up';
+    if (code === 'ArrowDown' || code === 'KeyS') return 'down';
+    if (code === 'ArrowLeft' || code === 'KeyA') return 'left';
+    if (code === 'ArrowRight' || code === 'KeyD') return 'right';
+    if (code === 'Enter' || code === 'Space' || code === 'KeyZ' || code === 'KeyE') return 'ok';
+    if (code === 'Escape' || code === 'Backspace' || code === 'Delete' || code === 'KeyQ' || code === 'KeyC') return 'cancel';
+    if (code === 'KeyM') return 'mute';
     if (['ArrowUp', 'w', 'W'].includes(key)) return 'up';
     if (['ArrowDown', 's', 'S'].includes(key)) return 'down';
     if (['ArrowLeft', 'a', 'A'].includes(key)) return 'left';
     if (['ArrowRight', 'd', 'D'].includes(key)) return 'right';
     if (['Enter', ' ', 'z', 'Z', 'e', 'E'].includes(key)) return 'ok';
     if (['Escape', 'Backspace', 'Delete', 'q', 'Q', 'c', 'C'].includes(key)) return 'cancel';
+    if (['m', 'M', 'ь', 'Ь'].includes(key)) return 'mute';
     return '';
   };
 
   addEventListener('keydown', event => {
     if (phase !== 'menu') return;
-    const key = normalizeKey(event.key);
+    const key = normalizeKey(event);
     if (!key) return;
     event.preventDefault();
+    if (key === 'mute') {
+      toggleSound();
+      return;
+    }
     startDrone();
 
     if (noticeOpen) {
@@ -383,6 +446,11 @@
       return;
     }
     const point = pointerPosition(event);
+    const soundRect = soundButtonRect();
+    if (point.x >= soundRect.x && point.x <= soundRect.x + soundRect.w && point.y >= soundRect.y && point.y <= soundRect.y + soundRect.h) {
+      toggleSound();
+      return;
+    }
     for (let index = 0; index < 4; index += 1) {
       const y = rowY(index);
       if (point.y < y + 8 || point.y > y + 70) continue;
@@ -444,6 +512,7 @@
   };
 
   const lastRoute = readLastRoute();
+  soundMuted = readSoundMuted();
   const remembered = CHAPTERS.findIndex(chapter => chapter.route === lastRoute && !chapter.notice);
   if (remembered >= 0) selected = remembered;
   resize();

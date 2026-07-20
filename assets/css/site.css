@@ -949,6 +949,12 @@ body[data-page="note-article"] .note-page::after {
   background: #000;
   box-shadow: 0 0 0 4px #000, 0 18px 0 rgba(52, 45, 181, .24);
   image-rendering: auto;
+  cursor: zoom-in;
+}
+
+.note-figure img:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 7px;
 }
 
 .note-figure--hero img {
@@ -960,6 +966,132 @@ body[data-page="note-article"] .note-page::after {
 
 .note-figure--art img {
   border-color: var(--yellow);
+}
+
+body.note-lightbox-open {
+  overflow: hidden;
+}
+
+.note-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, .94);
+}
+
+.note-lightbox[hidden] {
+  display: none;
+}
+
+.note-lightbox__stage {
+  position: absolute;
+  inset: 64px 84px 84px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: zoom-out;
+}
+
+.note-lightbox.is-zoomed .note-lightbox__stage {
+  cursor: grab;
+}
+
+.note-lightbox.is-zoomed .note-lightbox__stage:active {
+  cursor: grabbing;
+}
+
+.note-lightbox__image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  border: 4px solid #fff;
+  background: #000;
+  box-shadow: 0 0 0 4px #000, 0 0 38px rgba(52, 45, 181, .5);
+  transform-origin: center center;
+  user-select: none;
+  touch-action: none;
+  cursor: zoom-in;
+}
+
+.note-lightbox button {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 3px solid #fff;
+  background: #000;
+  color: #fff;
+  font: 22px/1 DessMain, monospace;
+  cursor: pointer;
+  text-align: center;
+}
+
+.note-lightbox button:hover,
+.note-lightbox button:focus-visible {
+  color: #000;
+  background: var(--yellow);
+  border-color: var(--yellow);
+  outline: none;
+}
+
+.note-lightbox__close {
+  position: fixed !important;
+  top: 14px;
+  right: 16px;
+}
+
+.note-lightbox__nav {
+  position: fixed !important;
+  top: 50%;
+  width: 48px;
+  height: 76px;
+  transform: translateY(-50%);
+  font-size: 42px !important;
+  line-height: 1 !important;
+}
+
+.note-lightbox__nav span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: translateY(-3px);
+}
+
+.note-lightbox__nav--prev span {
+  transform: translate(2px, -3px);
+}
+
+.note-lightbox__nav--next span {
+  transform: translate(-2px, -3px);
+}
+
+.note-lightbox__nav--prev {
+  left: 18px;
+}
+
+.note-lightbox__nav--next {
+  right: 18px;
+}
+
+.note-lightbox__tools {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  transform: translateX(-50%);
+}
+
+.note-lightbox__tools button {
+  min-width: 64px;
 }
 
 .note-art-break {
@@ -1079,6 +1211,35 @@ body[data-page="note-article"] .note-page::after {
 }
 
 @media (max-width: 680px) {
+  .note-lightbox__stage {
+    inset: 58px 12px 88px;
+  }
+
+  .note-lightbox__nav {
+    top: auto;
+    bottom: 18px;
+    width: 42px;
+    height: 42px;
+    transform: none;
+    font-size: 30px !important;
+  }
+
+  .note-lightbox__nav--prev {
+    left: 14px;
+  }
+
+  .note-lightbox__nav--next {
+    right: 14px;
+  }
+
+  .note-lightbox__tools {
+    bottom: 18px;
+  }
+
+  .note-lightbox__tools button {
+    min-width: 54px;
+  }
+
   .cs-memory {
     display: none;
   }

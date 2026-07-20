@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Заметки Dess1225 пока в разработке.">
+  <meta name="description" content="Заметки из локализации и немного библии">
   <title>Заметки - Dess1225</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="stylesheet" href="assets/css/site.css?v=20260717-2">
-  <link rel="stylesheet" href="assets/css/section-nav.css?v=20260717-2">
+  <link rel="preload" href="assets/fonts/main.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=20260720-notes11">
+  <link rel="stylesheet" href="assets/css/section-nav.css?v=20260720-notes11">
 </head>
-<body data-page="notes-locked">
+<body data-page="notes">
   <nav class="dess-section-nav dess-section-nav--notes" aria-label="Разделы">
     <div class="dess-section-nav__inner">
       <a class="dess-section-nav__home" href="home.html">Главная</a>
@@ -19,14 +20,19 @@
       <a href="about.html">О проекте</a>
     </div>
   </nav>
-  <main class="sub-screen notes-locked-screen">
-    <section class="dev-warning" aria-labelledby="dev-warning-title">
-      <img class="dev-warning__heart" src="assets/images/chapterselect/heart.png" alt="">
-      <div>
-        <p class="dev-warning__label">ГЛАВА 3</p>
-        <h1 id="dev-warning-title">ЗАМЕТКИ</h1>
-        <p>Этот раздел пока в разработке.</p>
-      </div>
+  <main class="notes-page">
+    <section class="notes-list" aria-labelledby="notes-title">
+      <header class="notes-list__header">
+        <h1 id="notes-title">ЗАМЕТКИ</h1>
+      </header>
+      <a class="note-card" href="notes/deltarune-bible.html">
+        <img src="assets/images/notes/deltarune-bible/bible-01.png" alt="">
+        <span class="note-card__body">
+          <span class="note-card__title">Deltarune библия</span>
+          <span class="note-card__summary">Заметки из локализации и немного библии</span>
+          <span class="note-card__date"><span>Дата написания</span> <time datetime="2026-06-06">06.06.26</time></span>
+        </span>
+      </a>
     </section>
   </main>
 </body>

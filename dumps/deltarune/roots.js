@@ -13,6 +13,30 @@
   var restoring = false, savedPage = 1, savedScroll = 0;
   var PATCH_DAYS = [
     {
+      id: '2026-07-22',
+      label: '22/07/2026',
+      chapters: {
+        5: [
+          'obj_dw_fcastle_flowery_gameover_slash_Step_0_gml_630_0',
+          'obj_dw_fcastle_flowery_gameover_slash_Step_0_gml_631_0',
+          'obj_dw_fcastle_flowery_gameover_slash_Step_0_gml_636_0',
+          'obj_dw_fcastle_flowery_gameover_slash_Step_0_gml_637_0',
+          'obj_dw_fcastle_flowery_gameover_slash_Step_0_gml_652_0',
+          'obj_dw_fcastle_flowery_gameover_slash_Step_0_gml_653_0',
+          'obj_dw_fcastle_flowery_gameover_slash_Step_0_gml_659_0',
+          'obj_dw_fcastle_flowery_gameover_slash_Step_0_gml_660_0',
+          'obj_room_castle_tv_mike_slash_Step_0_gml_397_0',
+          'obj_room_castle_tv_mike_slash_Step_0_gml_398_0',
+          'obj_room_castle_tv_mike_slash_Step_0_gml_400_0',
+          'obj_room_castle_tv_mike_slash_Step_0_gml_402_0',
+          'obj_room_castle_tv_mike_slash_Step_0_gml_450_0',
+          'obj_room_castle_tv_mike_slash_Step_0_gml_452_0',
+          'obj_room_castle_tv_mike_slash_Step_0_gml_454_0',
+          'obj_room_castle_tv_mike_slash_Step_0_gml_456_0'
+        ]
+      }
+    },
+    {
       id: '2026-07-09',
       label: '09/07/2026',
       chapters: {

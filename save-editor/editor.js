@@ -40,7 +40,7 @@
   let _slotSeq = 0;
   let state = load() || migrateFromV2() || {
     route: 'welcome', subroute: 'overview', selectedId: null, dirty: false,
-    search: '', flagPage: 1, flagPerPage: 50, flagCategory: 'all', flagHideRecruits: false, flagHideCategorized: false,
+    search: '', flagPage: 1, flagPerPage: 50, flagCategory: 'all',
     saves: [],
   };
   _slotSeq = (state.saves || []).reduce((m, s) => { const x = /^f(\d+)$/.exec(s && s.id); return x ? Math.max(m, +x[1]) : m; }, 0);
@@ -306,6 +306,10 @@
   }
 
   const Avail = window.KnightAvailability || null;
+  if (Avail && Avail.intro && Avail.intro.flags) {
+    Avail.intro.flags[1912] = 5;
+    Avail.intro.flags[1915] = 5;
+  }
   function availIntro(kind, id) {
     if (!Avail || !Avail.intro[kind]) return null;
     const v = Avail.intro[kind][Number(id)];
@@ -1543,10 +1547,6 @@
     return `<span class="flag-desc">${esc(storyText)}</span><span class="flag-desc" style="display:block;margin-top:4px">${esc(persistText)}</span>`;
   }
 
-  function flagHasMissingSection(i) {
-    return !flagStoryLocations(i).length || !flagPersistChapters(i).length;
-  }
-
   const UNUSED_FLAGS = new Set([111, 125, 204, 208, 235, 267, 351, 361, 501, 588, 704, 705, 728, 783, 784, 785, 795, 1052, 1057, 1060, 1085, 1088, 1097, 1098, 1104, 1105, 1106, 1107, 1108, 1126, 1127, 1128, 1129, 1130, 1138, 1142, 1164, 1169, 1212, 1271, 1279, 1280, 1541, 1560]);
   const RESERVE_FLAGS = new Set([0, 143, 144]);
 
@@ -1566,41 +1566,6 @@
     return true;
   }
 
-  function flagMatchesRecruitFilters(i) {
-    return !state.flagHideRecruits || !flagName(i).startsWith('RECRUIT_');
-  }
-
-  function categorizedFlagSet(max) {
-    const out = new Set();
-    const cats = I18n.FLAG_CATEGORIES || [];
-    const catKeys = new Set(cats.map(([key]) => key));
-    for (const [, , indices] of cats) {
-      if (!Array.isArray(indices)) continue;
-      indices.forEach(i => { if (i < max) out.add(i); });
-    }
-    const docs = I18n.FLAG_DOCS || {};
-    for (const k in docs) {
-      if (docs[k] && catKeys.has(docs[k].category)) {
-        const i = Number(k);
-        if (i < max) out.add(i);
-      }
-    }
-    return out;
-  }
-
-  function flagMatchesCategoryFilters(i, categorized) {
-    return !state.flagHideCategorized || !categorized.has(i);
-  }
-
-  function flagMatchesMissingFilters(i) {
-    const filtersOn = !!(state.flagMissingOnly || state.flagMissingStoryOnly || state.flagMissingPersistOnly);
-    if (!filtersOn) return true;
-    const storyMissing = !flagStoryLocations(i).length;
-    const persistMissing = !flagPersistChapters(i).length;
-    return (state.flagMissingOnly && (storyMissing || persistMissing))
-      || (state.flagMissingStoryOnly && storyMissing)
-      || (state.flagMissingPersistOnly && persistMissing);
-  }
   function storyPersistFlags(ch) {
     const cats = (I18n && I18n.FLAG_CATEGORIES) || [];
     const row = cats.find((c) => c[0] === 'persist' + ch);
@@ -1797,8 +1762,7 @@
 
       const source = [];
       for (let i = 0; i < max; i++) { if (RESERVE_FLAGS.has(i)) continue; source.push([i, flagName(i)]); }
-      const categorized = categorizedFlagSet(max);
-      const filtered = source.filter(([i,n]) => (!q || `${i} ${n} ${slot.save.flags[i]||0}`.toLowerCase().includes(q)) && flagMatchesMissingFilters(i) && flagMatchesUnusedFilters(i) && flagMatchesRecruitFilters(i) && flagMatchesCategoryFilters(i, categorized) && flagMatchesReserveFilters(i, slot));
+      const filtered = source.filter(([i,n]) => (!q || `${i} ${n} ${slot.save.flags[i]||0}`.toLowerCase().includes(q)) && flagMatchesUnusedFilters(i) && flagMatchesReserveFilters(i, slot));
       const pages = Math.max(1, Math.ceil(filtered.length/state.flagPerPage));
       state.flagPage = Math.min(state.flagPage, pages);
       const start = (state.flagPage-1)*state.flagPerPage;
@@ -2178,7 +2142,7 @@ SOFTWARE.</pre>
       state[t.dataset.toggle] = t.checked;
       if (t.dataset.toggle === 'flagHideUnused' && t.checked) state.flagOnlyUnused = false;
       if (t.dataset.toggle === 'flagOnlyUnused' && t.checked) state.flagHideUnused = false;
-      if (['flagMissingOnly', 'flagMissingStoryOnly', 'flagMissingPersistOnly', 'flagHideReserve', 'flagHideUnused', 'flagOnlyUnused', 'flagHideRecruits', 'flagHideCategorized'].includes(t.dataset.toggle)) state.flagPage = 1;
+      if (['flagHideReserve', 'flagHideUnused', 'flagOnlyUnused'].includes(t.dataset.toggle)) state.flagPage = 1;
       persist(); render(); return;
     }
     if (t.dataset.recruitCheck) { const i = Number(t.dataset.recruitCheck); const slot = current(); if (slot) { slot.save.flags[i] = t.checked ? 1 : 0; touch(); render(); } return; }

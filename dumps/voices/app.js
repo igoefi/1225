@@ -11,6 +11,8 @@
   var data = DATASETS[currentChapter] || { chapter: currentChapter, objects: [], team: '' };
   var objects = data.objects || [];
   var teams = normalizeTeams(data);
+  var originalTracks = new Set(data.originalObjects || objects);
+  var japaneseTracks = new Set(data.japaneseObjects || objects);
   var sharedJapaneseByChapter = {
     1: data.sharedJapanese || [],
     5: [
@@ -274,9 +276,13 @@
     }
     rows.innerHTML = filtered.map(function (object) {
       var safe = escapeHtml(object);
-      var japaneseTrack = sharedJapaneseTracks.has(object)
-        ? '<div class="shared-track"><span aria-hidden="true">—</span> одинаковые дорожки с eng</div>'
-        : playerHtml('original-ja', object);
+      var missingTrack = '<div class="team-missing" aria-label="Нет дорожки">—</div>';
+      var originalTrack = originalTracks.has(object) ? playerHtml('original', object) : missingTrack;
+      var japaneseTrack = !japaneseTracks.has(object)
+        ? missingTrack
+        : (sharedJapaneseTracks.has(object)
+          ? '<div class="shared-track"><span aria-hidden="true">—</span> одинаковые дорожки с eng</div>'
+          : playerHtml('original-ja', object));
       var teamCells = teams.map(function (team) {
         var teamFiles = teamFilesForObject(team, object);
         var teamTrack = teamFiles.length
@@ -288,7 +294,7 @@
         return '<td class="team-cell" data-label="' + escapeHtml(team.name) + '">' + teamTrack + '</td>';
       }).join('');
       return '<tr><td><code class="sound-id">' + safe + '</code></td>' +
-        '<td>' + playerHtml('original', object) + '</td>' +
+        '<td>' + originalTrack + '</td>' +
         '<td>' + japaneseTrack + '</td>' +
         teamCells + '</tr>';
     }).join('');
@@ -303,6 +309,8 @@
     data = nextData;
     objects = data.objects || [];
     teams = normalizeTeams(data);
+    originalTracks = new Set(data.originalObjects || objects);
+    japaneseTracks = new Set(data.japaneseObjects || objects);
     var sharedJapanese = data.sharedJapanese === true
       ? objects
       : (data.sharedJapanese || sharedJapaneseByChapter[currentChapter] || []);

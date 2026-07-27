@@ -955,9 +955,7 @@
       return 'Показывается, если игрок выбрал ' + item.value;
     }
     if (kind === 'flag' && item.op) {
-      var vl = item.flagNum != null ? flagValueLabel(item.flagNum, item.op, item.val) : null;
-      if (vl) return flagHeadParen(head) + ': ' + vl;
-      return 'Показывается, только если ' + flagHeadParen(head) + ' ' + opWords(item.op, item.val);
+      return 'Показывается, только если ' + flagHeadParen(head) + ' ' + opLabel(item.op, item.val);
     }
     if (kind === 'flag' && !item.op) {
       return 'Показывается при определённом значении ' + flagHeadParen(head);
@@ -1193,8 +1191,16 @@
     var root = { children: [], map: {}, lines: [], firstIdx: Infinity, lastIdx: -1 };
     nodes.forEach(function (node, idx) {
       node._idx = idx;
-      var conds = [];
-      (node.cond || []).forEach(function (c) { splitCond(c).forEach(function (p) { if (!isFlattenable(p)) conds.push(p); }); });
+      var conds = [], parts = [];
+      (node.cond || []).forEach(function (c) { splitCond(c).forEach(function (p) { parts.push(p); }); });
+      var exactChoice = parts.some(function (p) {
+        return /^global\.choice\s*==\s*\d+/.test(stripOptMeta(p).trim());
+      });
+      parts.forEach(function (p) {
+        var bare = stripOptMeta(p).trim();
+        if (exactChoice && /^global\.choice\s*!=\s*\d+$/.test(bare)) return;
+        if (!isFlattenable(p)) conds.push(p);
+      });
       var cur = root;
       if (idx < cur.firstIdx) cur.firstIdx = idx;
       if (idx > cur.lastIdx) cur.lastIdx = idx;
@@ -1476,8 +1482,7 @@
         it.branches.forEach(function (b) { body += renderInner(b, focusKey, vars); });
         var lab;
         if (g.kind === 'flag' && it.op) {
-          var vd = g.flag != null ? flagValueLabel(g.flag, it.op, it.val) : null;
-          lab = vd || ('значение ' + opLabel(it.op, it.val));
+          lab = opLabel(it.op, it.val);
         } else { lab = it.value; }
         var emptyMsg = it.synthetic
           ? '<div class="col-end synthetic">Нет особого диалога в этой ветке — далее общее продолжение</div>'
@@ -1900,6 +1905,209 @@
       '<div class="kid">' + escapeHtml(key) + '</div></div></div></div>';
   }
 
+  function indexedCollection(name) {
+    var m = String(name || '').match(/^(.*)\[(\d+)\]$/);
+    return m ? { base: m[1], index: Number(m[2]) } : null;
+  }
+
+  function stateSceneScope(unit, focus) {
+    var vars = stateVarsOf(unit);
+    for (var vi = 0; vi < vars.length; vi++) {
+      var sv = vars[vi];
+      var focusState = splitStateCond(focus.cond, sv).state;
+      if (focusState == null) continue;
+      var present = {}, adjacency = {};
+      (unit.nodes || []).forEach(function (n) {
+        var state = splitStateCond(n.cond, sv).state;
+        if (state != null) present[String(state)] = 1;
+      });
+      function link(a, b) {
+        a = String(a);
+        b = String(b);
+        if (!adjacency[a]) adjacency[a] = [];
+        if (!adjacency[b]) adjacency[b] = [];
+        if (adjacency[a].indexOf(b) < 0) adjacency[a].push(b);
+        if (adjacency[b].indexOf(a) < 0) adjacency[b].push(a);
+      }
+      (unit.transitions || []).forEach(function (tr) {
+        if (tr.var !== sv || tr.from == null) return;
+        if (present[String(tr.from)] && present[String(tr.to)]) link(tr.from, tr.to);
+      });
+      if (!unit.transitions || !unit.transitions.length) {
+        (unit.consets || []).forEach(function (cs) {
+          if (cs.var !== sv) return;
+          var from = splitStateCond(cs.cond, sv).state;
+          if (from != null && present[String(from)] && present[String(cs.to)]) link(from, cs.to);
+        });
+      }
+      var selected = {}, queue = [String(focusState)];
+      while (queue.length) {
+        var current = queue.shift();
+        if (selected[current]) continue;
+        selected[current] = 1;
+        (adjacency[current] || []).forEach(function (next) {
+          if (!selected[next]) queue.push(next);
+        });
+      }
+      var sceneNodes = (unit.nodes || []).filter(function (n) {
+        var state = splitStateCond(n.cond, sv).state;
+        return state != null && selected[String(state)];
+      });
+      if (!sceneNodes.length) continue;
+      var sceneTransitions = (unit.transitions || []).filter(function (tr) {
+        return tr.var === sv && tr.from != null && selected[String(tr.from)];
+      });
+      var sceneConsets = (unit.consets || []).filter(function (cs) {
+        if (cs.var !== sv) return false;
+        var from = splitStateCond(cs.cond, sv).state;
+        return from != null && selected[String(from)];
+      });
+      return {
+        nodes: sceneNodes,
+        transitions: sceneTransitions,
+        consets: sceneConsets,
+        kind: 'scene',
+        stateVar: sv,
+        states: Object.keys(selected).map(Number).sort(function (a, b) { return a - b; })
+      };
+    }
+    return null;
+  }
+
+  function scriptCaseOf(node) {
+    var found = null;
+    (node.cond || []).some(function (condition) {
+      return splitCond(condition).some(function (atom) {
+        var match = stripOptMeta(atom).trim().match(/^(arg|argument)(\d+)\s*==\s*(-?\d+(?:\.\d+)?)$/);
+        if (!match) return false;
+        found = { name: match[1] + match[2], index: Number(match[2]), value: Number(match[3]), rawValue: match[3] };
+        return true;
+      });
+    });
+    return found;
+  }
+
+  function optionKeysOf(node) {
+    var keys = [];
+    (node.cond || []).forEach(function (condition) {
+      var matcher = /\u0001([A-Za-z0-9_]+(?:\u0002[A-Za-z0-9_]+)*)/g;
+      var match;
+      while ((match = matcher.exec(String(condition)))) {
+        match[1].split('\u0002').forEach(function (key) {
+          if (keys.indexOf(key) < 0) keys.push(key);
+        });
+      }
+    });
+    return keys;
+  }
+
+  var scriptCaseIndexes = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+
+  function scriptCaseKey(scriptCase) {
+    return 'arg' + scriptCase.index + '=' + scriptCase.value;
+  }
+
+  function scriptCaseIndex(unit) {
+    if (scriptCaseIndexes && scriptCaseIndexes.has(unit)) return scriptCaseIndexes.get(unit);
+    var index = { cases: {}, references: {} };
+    (unit.nodes || []).forEach(function (node) {
+      var scriptCase = scriptCaseOf(node);
+      if (!scriptCase) return;
+      var key = scriptCaseKey(scriptCase);
+      if (!index.cases[key]) index.cases[key] = { scriptCase: scriptCase, nodes: [] };
+      index.cases[key].nodes.push(node);
+      optionKeysOf(node).forEach(function (optionKey) {
+        if (!index.references[optionKey]) index.references[optionKey] = [];
+        if (index.references[optionKey].indexOf(key) < 0) index.references[optionKey].push(key);
+      });
+    });
+    if (scriptCaseIndexes) scriptCaseIndexes.set(unit, index);
+    return index;
+  }
+
+  function scriptCaseScope(unit, focus) {
+    if (unit.ev !== 'script') return null;
+    var index = scriptCaseIndex(unit);
+    var referencedCases = index.references[focus.key] || [];
+    var scriptCase = referencedCases.length === 1 ? index.cases[referencedCases[0]].scriptCase : scriptCaseOf(focus);
+    if (!scriptCase) return null;
+    var indexedCase = index.cases[scriptCaseKey(scriptCase)];
+    var scoped = indexedCase ? indexedCase.nodes : [];
+    if (scoped.length < 2) return null;
+    return {
+      nodes: scoped,
+      kind: 'scriptCase',
+      caseName: scriptCase.name,
+      caseValue: scriptCase.rawValue,
+      entry: referencedCases.length === 1 ? focus : null
+    };
+  }
+
+  function sourceLinesAreNear(left, right) {
+    var a = Number(left.line), b = Number(right.line);
+    return isFinite(a) && isFinite(b) && b >= a && b - a <= 2;
+  }
+
+  function conditionPathStartsWith(path, prefix) {
+    if (prefix.length > path.length) return false;
+    for (var i = 0; i < prefix.length; i++) {
+      if (path[i] !== prefix[i]) return false;
+    }
+    return true;
+  }
+
+  function sequenceScope(unit, focus) {
+    if (focus.group == null) return null;
+    var nodes = unit.nodes || [];
+    var at = nodes.indexOf(focus);
+    if (at < 0) return null;
+    var start = at, end = at;
+    while (start > 0 && nodes[start - 1].group === focus.group) start--;
+    while (end + 1 < nodes.length && nodes[end + 1].group === focus.group) end++;
+    var signature = JSON.stringify(focus.cond || []);
+    for (var own = start; own <= end; own++) {
+      if (JSON.stringify(nodes[own].cond || []) !== signature) {
+        var focusPath = focus.cond || [];
+        var lineage = nodes.slice(start, end + 1).filter(function (node) {
+          var path = node.cond || [];
+          return conditionPathStartsWith(path, focusPath) || conditionPathStartsWith(focusPath, path);
+        });
+        return { nodes: lineage.length ? lineage : [focus], kind: 'lineage' };
+      }
+    }
+    if (!(focus.cond || []).length) return { nodes: nodes.slice(start, end + 1), kind: 'dialog' };
+    var expanded = false;
+    while (start > 0) {
+      var previousEnd = start - 1;
+      var previousGroup = nodes[previousEnd].group;
+      if (previousGroup == null || JSON.stringify(nodes[previousEnd].cond || []) !== signature) break;
+      var previousStart = previousEnd;
+      while (previousStart > 0 && nodes[previousStart - 1].group === previousGroup) previousStart--;
+      var previousMatches = true;
+      for (var pi = previousStart; pi <= previousEnd; pi++) {
+        if (JSON.stringify(nodes[pi].cond || []) !== signature) { previousMatches = false; break; }
+      }
+      if (!previousMatches || !sourceLinesAreNear(nodes[previousEnd], nodes[start])) break;
+      start = previousStart;
+      expanded = true;
+    }
+    while (end + 1 < nodes.length) {
+      var nextStart = end + 1;
+      var nextGroup = nodes[nextStart].group;
+      if (nextGroup == null || JSON.stringify(nodes[nextStart].cond || []) !== signature) break;
+      var nextEnd = nextStart;
+      while (nextEnd + 1 < nodes.length && nodes[nextEnd + 1].group === nextGroup) nextEnd++;
+      var nextMatches = true;
+      for (var ni = nextStart; ni <= nextEnd; ni++) {
+        if (JSON.stringify(nodes[ni].cond || []) !== signature) { nextMatches = false; break; }
+      }
+      if (!nextMatches || !sourceLinesAreNear(nodes[end], nodes[nextStart])) break;
+      end = nextEnd;
+      expanded = true;
+    }
+    return { nodes: nodes.slice(start, end + 1), kind: expanded ? 'sequence' : 'dialog' };
+  }
+
   function dialogScope(unit, focus) {
     if (!unit || !focus) return { nodes: (unit && unit.nodes) || [], kind: 'block' };
     var nodes = unit.nodes || [];
@@ -1923,6 +2131,23 @@
       }
     }
     if (focus.collection) {
+      var indexed = indexedCollection(focus.collectionName);
+      if (indexed && focus.collectionType === 'textArray') {
+        var family = nodes.filter(function (n) {
+          var ni = indexedCollection(n.collectionName);
+          return ni && ni.base === indexed.base && n.collectionType === focus.collectionType;
+        });
+        var familyNames = {};
+        family.forEach(function (n) { familyNames[n.collectionName] = 1; });
+        if (Object.keys(familyNames).length > 1) {
+          return {
+            nodes: family,
+            kind: 'collectionFamily',
+            name: indexed.base,
+            type: 'textArrayFamily'
+          };
+        }
+      }
       var collected = nodes.filter(function (n) { return n.collection === focus.collection; });
       if (collected.length) return {
         nodes: collected,
@@ -1931,10 +2156,12 @@
         type: focus.collectionType || null
       };
     }
-    if (focus.group != null) {
-      var grouped = nodes.filter(function (n) { return n.group === focus.group; });
-      if (grouped.length) return { nodes: grouped, kind: 'dialog' };
-    }
+    var stateScene = stateSceneScope(unit, focus);
+    if (stateScene && stateScene.nodes.length > 1) return stateScene;
+    var scriptCase = scriptCaseScope(unit, focus);
+    if (scriptCase) return scriptCase;
+    var sequence = sequenceScope(unit, focus);
+    if (sequence) return sequence;
 
     var at = nodes.indexOf(focus);
     if (at < 0) return { nodes: nodes, kind: 'block' };
@@ -1948,6 +2175,7 @@
   function collectionTitle(name, type) {
     if (type === 'rhythmLyrics') return 'Текст песни';
     if (type === 'customLyrics') return name ? 'Текст песни «' + name + '»' : 'Текст песни';
+    if (type === 'textArrayFamily') return 'Диалоговая последовательность «' + name + '»';
     if (type === 'textArray') return 'Текстовый массив «' + name + '»';
     if (type === 'pushSequence') return 'Последовательность «' + name + '»';
     if (name === 'stopActions') return 'Ветка «Stop»';
@@ -1971,6 +2199,24 @@
     return entryHtml + order.map(function (idx) {
       var stepUnit = { obj: unit.obj, ev: unit.ev, vars: unit.vars, sets: unit.sets, nodes: byIndex[idx] };
       return '<div class="state-machine-bar"><span>' + escapeHtml(title) + ' · ' + itemLabel + (Number(idx) + 1) + '</span></div>' +
+        renderBranches(stepUnit, focusKey);
+    }).join('');
+  }
+
+  function renderCollectionFamily(unit, focusKey, name) {
+    var groups = [], byCollection = {};
+    (unit.nodes || []).forEach(function (n) {
+      var key = n.collection || n.collectionName;
+      if (!byCollection[key]) {
+        byCollection[key] = { name: n.collectionName || key, nodes: [] };
+        groups.push(byCollection[key]);
+      }
+      byCollection[key].nodes.push(n);
+    });
+    var title = collectionTitle(name, 'textArrayFamily');
+    return groups.map(function (group) {
+      var stepUnit = { obj: unit.obj, ev: unit.ev, vars: unit.vars, sets: unit.sets, nodes: group.nodes };
+      return '<div class="state-machine-bar"><span>' + escapeHtml(title) + ' · ' + escapeHtml(group.name) + '</span></div>' +
         renderBranches(stepUnit, focusKey);
     }).join('');
   }
@@ -2000,20 +2246,33 @@
       var scoped = scope.nodes.length < unit.nodes.length;
       if (scoped) {
         renderUnit = { obj: unit.obj, ev: unit.ev, vars: unit.vars, sets: unit.sets, nodes: scope.nodes };
+        if (scope.transitions) renderUnit.transitions = scope.transitions;
+        if (scope.consets) renderUnit.consets = scope.consets;
       }
       els.dlgObj.textContent = unit.obj || unitId;
       els.dlgEv.textContent = unit.ev ? unit.ev.replace(/_/g, ' ') : '';
       var scopeLabel = scope.kind === 'collection' ? ' · ' + collectionTitle(scope.name, scope.type) :
-        (scope.kind === 'dialog' ? ' в выбранном диалоге' : (scope.kind === 'branch' ? ' в ветке выбранной реплики' : ' в этом блоке'));
+        (scope.kind === 'collectionFamily' ? ' · ' + collectionTitle(scope.name, scope.type) :
+          (scope.kind === 'scene' ? ' в связанной сцене' :
+            (scope.kind === 'scriptCase' ? ' в сценарном блоке ' + scope.caseName + ' = ' + scope.caseValue :
+              (scope.kind === 'sequence' ? ' в последовательности реплик' :
+                (scope.kind === 'lineage' ? ' в пути условий выбранной реплики' :
+                  (scope.kind === 'dialog' ? ' в выбранном диалоге' : (scope.kind === 'branch' ? ' в ветке выбранной реплики' : ' в этом блоке')))))));
       var scopeCountLabel = scope.type === 'rhythmLyrics' || scope.type === 'customLyrics' ? ' строк песни' :
         (scope.type === 'textArray' ? ' строк в массиве' :
-          (scope.type === 'pushSequence' ? ' строк последовательности' : ' строк диалога'));
+          (scope.type === 'textArrayFamily' ? ' строк последовательности' :
+            (scope.type === 'pushSequence' ? ' строк последовательности' : ' строк диалога')));
       els.dlgMeta.textContent = renderUnit.nodes.length + scopeCountLabel + scopeLabel + ' · ' + unitId;
       els.dlgAffects.innerHTML = renderAffects(focus ? focus.cond : [], unit.vars || {});
       var effects = renderEffects(focus, unit);
       els.dlgEffects.innerHTML = effects;
       els.dlgEffectsWrap.hidden = !effects;
-      var body = scope.kind === 'collection' ? renderCollection(renderUnit, key, scope.name, scope.type, scope.entry) : renderBranches(renderUnit, key);
+      var body = scope.kind === 'collection' ? renderCollection(renderUnit, key, scope.name, scope.type, scope.entry) :
+        (scope.kind === 'collectionFamily' ? renderCollectionFamily(renderUnit, key, scope.name) : renderBranches(renderUnit, key));
+      if (scope.kind === 'scriptCase' && scope.entry) {
+        body = '<div class="state-machine-bar"><span>Выбор игрока</span></div><div class="flow">' +
+          lineBoxHTML(scope.entry, key) + '</div>' + body;
+      }
       if (!focus) {
         body = '<div class="dlg-note">Эта строка не размечена как отдельная реплика в коде — показан весь диалог объекта; искомая строка:</div>' + singleLineHTML(key) + body;
       }

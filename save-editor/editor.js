@@ -887,7 +887,7 @@
     els.modalRoot.innerHTML = `
       <div class="modal-overlay" data-modal-overlay>
         <div class="modal" style="max-width:560px;">
-          <button class="modal-x" id="mdCancel" type="button" aria-label="Закрыть" style="font-size:30px;">×</button>
+          <button class="modal-x" id="mdCancel" type="button" aria-label="Закрыть">×</button>
           <h2><img src="game-sprites/spr_heart_0.png" alt="">Имена игровых сохранений</h2>
           <table style="width:100%;margin-top:14px;border-collapse:collapse;font-size:14px;">
             <thead>

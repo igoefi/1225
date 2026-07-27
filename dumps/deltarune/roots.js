@@ -1839,10 +1839,88 @@
       '<div class="kid">' + escapeHtml(key) + '</div></div></div></div>';
   }
 
-  function mscOf(cond) {
-    var arr = cond || [], m;
-    for (var i = 0; i < arr.length; i++) { m = stripOptMeta(arr[i]).match(/(?:global\.msc|arg0|argument0)\s*==\s*(\d+)/); if (m) return m[1]; }
-    return null;
+  function dialogScope(unit, focus) {
+    if (!unit || !focus) return { nodes: (unit && unit.nodes) || [], kind: 'block' };
+    var nodes = unit.nodes || [];
+    if (focus.collectionRef) {
+      var target = null;
+      for (var refIdx = 0; refIdx < nodes.length; refIdx++) {
+        if (nodes[refIdx].collectionName === focus.collectionRef && nodes[refIdx].collection) {
+          target = nodes[refIdx];
+          break;
+        }
+      }
+      if (target) {
+        var referenced = nodes.filter(function (n) { return n.collection === target.collection; });
+        if (referenced.length) return {
+          nodes: referenced,
+          kind: 'collection',
+          name: focus.collectionRef,
+          type: target.collectionType || focus.collectionRefType || null,
+          entry: focus
+        };
+      }
+    }
+    if (focus.collection) {
+      var collected = nodes.filter(function (n) { return n.collection === focus.collection; });
+      if (collected.length) return {
+        nodes: collected,
+        kind: 'collection',
+        name: focus.collectionName || focus.collection,
+        type: focus.collectionType || null
+      };
+    }
+    if (focus.group != null) {
+      var grouped = nodes.filter(function (n) { return n.group === focus.group; });
+      if (grouped.length) return { nodes: grouped, kind: 'dialog' };
+    }
+
+    var at = nodes.indexOf(focus);
+    if (at < 0) return { nodes: nodes, kind: 'block' };
+    var signature = JSON.stringify(focus.cond || []);
+    var start = at, end = at;
+    while (start > 0 && JSON.stringify(nodes[start - 1].cond || []) === signature) start--;
+    while (end + 1 < nodes.length && JSON.stringify(nodes[end + 1].cond || []) === signature) end++;
+    return { nodes: nodes.slice(start, end + 1), kind: 'branch' };
+  }
+
+  function collectionTitle(name, type) {
+    if (type === 'rhythmLyrics') return 'Текст песни';
+    if (type === 'customLyrics') return name ? 'Текст песни «' + name + '»' : 'Текст песни';
+    if (type === 'textArray') return 'Текстовый массив «' + name + '»';
+    if (type === 'pushSequence') return 'Последовательность «' + name + '»';
+    if (name === 'stopActions') return 'Ветка «Stop»';
+    if (name === 'proceedActions') return 'Ветка «Proceed»';
+    return 'Сценарная ветка ' + name;
+  }
+
+  function renderCollection(unit, focusKey, name, type, entry) {
+    var byIndex = {}, order = [];
+    (unit.nodes || []).forEach(function (n) {
+      var idx = n.collectionIndex != null ? n.collectionIndex : 0;
+      if (!byIndex[idx]) { byIndex[idx] = []; order.push(idx); }
+      byIndex[idx].push(n);
+    });
+    order.sort(function (a, b) { return a - b; });
+    var title = collectionTitle(name, type);
+    var itemLabel = type === 'functionArray' ? 'шаг ' : 'строка ';
+    var entryHtml = entry ?
+      '<div class="state-machine-bar"><span>Выбор игрока</span></div>' +
+      '<div class="flow">' + lineBoxHTML(entry, focusKey) + '</div>' : '';
+    return entryHtml + order.map(function (idx) {
+      var stepUnit = { obj: unit.obj, ev: unit.ev, vars: unit.vars, sets: unit.sets, nodes: byIndex[idx] };
+      return '<div class="state-machine-bar"><span>' + escapeHtml(title) + ' · ' + itemLabel + (Number(idx) + 1) + '</span></div>' +
+        renderBranches(stepUnit, focusKey);
+    }).join('');
+  }
+
+  function centerFocusedDialogLine() {
+    var h = els.dlgBody.querySelector('.dlg-line.here');
+    if (!h) return;
+    var bodyRect = els.dlgBody.getBoundingClientRect();
+    var lineRect = h.getBoundingClientRect();
+    els.dlgBody.scrollTop += lineRect.top - bodyRect.top - (bodyRect.height - lineRect.height) / 2;
+    els.dlgBody.scrollLeft += lineRect.left - bodyRect.left - (bodyRect.width - lineRect.width) / 2;
   }
 
   function openDialog(key) {
@@ -1856,26 +1934,31 @@
 
     if (unit) {
 
-      var renderUnit = unit, mscN = focus ? mscOf(focus.cond) : null, scoped = false;
-      if (mscN != null) {
-        var sub = unit.nodes.filter(function (n) { return mscOf(n.cond) === mscN; });
-        if (sub.length && sub.length < unit.nodes.length) {
-          renderUnit = { obj: unit.obj, ev: unit.ev, vars: unit.vars, sets: unit.sets, consets: unit.consets, nodes: sub };
-          scoped = true;
-        }
+      var scope = dialogScope(unit, focus);
+      var renderUnit = unit;
+      var scoped = scope.nodes.length < unit.nodes.length;
+      if (scoped) {
+        renderUnit = { obj: unit.obj, ev: unit.ev, vars: unit.vars, sets: unit.sets, nodes: scope.nodes };
       }
       els.dlgObj.textContent = unit.obj || unitId;
       els.dlgEv.textContent = unit.ev ? unit.ev.replace(/_/g, ' ') : '';
-      els.dlgMeta.textContent = renderUnit.nodes.length + ' строк диалога' + (scoped ? ' (реплика msc ' + mscN + ')' : ' в этом блоке') + ' · ' + unitId;
+      var scopeLabel = scope.kind === 'collection' ? ' · ' + collectionTitle(scope.name, scope.type) :
+        (scope.kind === 'dialog' ? ' в выбранном диалоге' : (scope.kind === 'branch' ? ' в ветке выбранной реплики' : ' в этом блоке'));
+      var scopeCountLabel = scope.type === 'rhythmLyrics' || scope.type === 'customLyrics' ? ' строк песни' :
+        (scope.type === 'textArray' ? ' строк в массиве' :
+          (scope.type === 'pushSequence' ? ' строк последовательности' : ' строк диалога'));
+      els.dlgMeta.textContent = renderUnit.nodes.length + scopeCountLabel + scopeLabel + ' · ' + unitId;
       els.dlgAffects.innerHTML = renderAffects(focus ? focus.cond : [], unit.vars || {});
       var effects = renderEffects(focus, unit);
       els.dlgEffects.innerHTML = effects;
       els.dlgEffectsWrap.hidden = !effects;
-      var body = renderBranches(renderUnit, key);
+      var body = scope.kind === 'collection' ? renderCollection(renderUnit, key, scope.name, scope.type, scope.entry) : renderBranches(renderUnit, key);
       if (!focus) {
         body = '<div class="dlg-note">Эта строка не размечена как отдельная реплика в коде — показан весь диалог объекта; искомая строка:</div>' + singleLineHTML(key) + body;
       }
       els.dlgBody.innerHTML = body;
+      els.dlgBody.scrollTop = 0;
+      els.dlgBody.scrollLeft = 0;
       var pmb = els.dlgBody.querySelectorAll('.post-merge-bar');
       for (var i = 0; i < pmb.length; i++) {
         var prev = pmb[i].previousElementSibling;
@@ -1895,8 +1978,7 @@
     document.body.classList.add('dialog-open');
     document.body.style.overflow = 'hidden';
     setTimeout(function () {
-      var h = els.dlgBody.querySelector('.dlg-line.here');
-      if (h) els.dlgBody.scrollTop = Math.max(0, h.offsetTop - (els.dlgBody.clientHeight - h.offsetHeight) / 2);
+      centerFocusedDialogLine();
     }, 0);
   }
 

@@ -389,6 +389,13 @@
 
   addEventListener('keydown', event => {
     if (phase !== 'menu') return;
+    const target = event.target;
+    if (
+      target instanceof HTMLInputElement ||
+      target instanceof HTMLTextAreaElement ||
+      target instanceof HTMLSelectElement ||
+      target?.isContentEditable
+    ) return;
     const key = normalizeKey(event);
     if (!key) return;
     event.preventDefault();

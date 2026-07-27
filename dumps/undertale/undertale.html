@@ -55,7 +55,10 @@
     .ficon { width:20px;height:18px;flex:0 0 auto;background:var(--red);-webkit-mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat;mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat;image-rendering:pixelated; }
     .field input { flex:1; min-width:0; height:100%; background:transparent; border:0; outline:0; font-size:22px; }
     .field input::placeholder { color:#686868; }
-    .clear { border:0; background:transparent; color:#aaa; cursor:pointer; font-size:27px; }
+    .clear { position:relative; flex:0 0 34px; width:34px; height:34px; padding:0; border:0; background:transparent; color:#aaa; cursor:pointer; font-size:0; line-height:0; }
+    .clear::before, .clear::after { content:""; position:absolute; left:50%; top:50%; width:13px; height:2px; background:currentColor; transform-origin:center; pointer-events:none; }
+    .clear::before { transform:translate(-50%,-50%) rotate(45deg); }
+    .clear::after { transform:translate(-50%,-50%) rotate(-45deg); }
     .clear:hover { color:var(--red); }
     .btn { height:52px; padding:0 18px; background:#000; border:3px solid #fff; cursor:pointer; font-family:'UTBold',monospace; font-size:16px; text-transform:uppercase; }
     .btn:hover { color:var(--yellow); border-color:var(--yellow); }
@@ -103,8 +106,10 @@
     .object-active.on { color:#75f4df; text-shadow:0 0 9px rgba(85,229,255,.35); }
     .object-field:has(.object-active.on) { border-color:#69eaff; box-shadow:0 0 15px rgba(85,229,255,.25); }
     .object-field:has(.object-active.on)>span:first-child { color:#75f4df; }
-    .object-clear { display:grid; place-items:center; flex:0 0 31px; width:31px; height:31px; margin-right:6px; padding:0; border:2px solid #ff5b6d; border-radius:50%; background:#310814; color:#fff; cursor:pointer; font-size:0; line-height:0; box-shadow:0 0 10px rgba(255,66,91,.35); }
-    .object-clear::before { content:"×"; display:grid; place-items:center; width:100%; height:100%; font:20px/1 Arial,sans-serif; transform:translateY(-.5px); }
+    .object-clear { position:relative; display:grid; place-items:center; flex:0 0 31px; width:31px; height:31px; margin-right:6px; padding:0; border:2px solid #ff5b6d; border-radius:50%; background:#310814; color:#fff; cursor:pointer; font-size:0; line-height:0; box-shadow:0 0 10px rgba(255,66,91,.35); }
+    .object-clear::before, .object-clear::after { content:""; position:absolute; left:50%; top:50%; width:11px; height:2px; background:currentColor; transform-origin:center; pointer-events:none; }
+    .object-clear::before { transform:translate(-50%,-50%) rotate(45deg); }
+    .object-clear::after { transform:translate(-50%,-50%) rotate(-45deg); }
     .object-clear:hover,.object-clear:focus { outline:none; background:#ff5368; border-color:#fff; color:#07101d; box-shadow:0 0 15px rgba(255,83,104,.7); }
     .object-clear:disabled { opacity:.35; cursor:default; color:#55768e; background:rgba(2,10,25,.9); border-color:#55768e; box-shadow:none; }
     .meta-row { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin:22px 0 12px; }
@@ -407,6 +412,7 @@
   <style id="pt-style">html.pt-anim::before{content:"";position:fixed;inset:0;z-index:2147483600;background:#050817;opacity:1;transition:opacity .45s ease;}html.pt-anim.pt-loaded::before{opacity:0;pointer-events:none;}#pt-gif{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483601;width:135px;height:135px;object-fit:contain;image-rendering:pixelated;pointer-events:none;opacity:1;transition:opacity .45s ease;filter:none;box-shadow:none;}html.pt-anim.pt-loaded #pt-gif{opacity:0;}html.pt-anim.pt-gone::before,html.pt-anim.pt-gone #pt-gif{display:none;}@media (prefers-reduced-motion:reduce){html.pt-anim::before,#pt-gif{transition:opacity .12s linear;}}</style>
 <script src="../../assets/js/page-loader-gifs.js?v=20260717-5"></script>
 <script src="../../assets/js/page-transition.js?v=20260717-5" defer></script>
+<script src="../../assets/js/site-update.js?v=20260727-feedback2" defer></script>
 <link rel="stylesheet" href="../../assets/css/section-nav.css?v=20260717-2">
 </head>
 <body>

@@ -8,6 +8,11 @@
   ];
   var DEFAULT_CHAPTER = 1;
   var dumpCache = {};
+  var dumpPending = {};
+  var dlgPending = {};
+  var choicesPending = {};
+  var prefetchedScripts = {};
+  var loadSeq = 0;
   var curChapter = 0;
   var STORE_KEY = 'dumptext-state-v1';
   var restoring = false, savedPage = 1, savedScroll = 0;
@@ -603,14 +608,18 @@
   function loadDialogues(n) {
     n = Number(n);
     if (dlgCache[n] !== undefined) { if (curChapter === n) { setCurDlg(dlgCache[n]); applyFilter(); } return; }
+    if (dlgPending[n]) return;
     window.__DLG = null;
+    dlgPending[n] = true;
     var s = document.createElement('script');
+    s.async = true;
     s.src = 'chapters/ch' + n + '/dialogues.js';
     s.onload = function () {
+      dlgPending[n] = false;
       dlgCache[n] = window.__DLG || null;
       if (curChapter === n) { setCurDlg(dlgCache[n]); applyFilter(); }
     };
-    s.onerror = function () { dlgCache[n] = null; };
+    s.onerror = function () { dlgPending[n] = false; dlgCache[n] = null; };
     document.body.appendChild(s);
   }
   function loadChoices(n) {
@@ -622,11 +631,15 @@
       }
       return;
     }
+    if (choicesPending[n]) return;
     window.__CHOICES = null;
     window.__CHOICES_UNITS = null;
+    choicesPending[n] = true;
     var s = document.createElement('script');
+    s.async = true;
     s.src = 'chapters/ch' + n + '/choices.js';
     s.onload = function () {
+      choicesPending[n] = false;
       choicesCache[n] = window.__CHOICES || {};
       choicesUnitCache[n] = window.__CHOICES_UNITS || {};
       if (curChapter === n) {
@@ -634,8 +647,33 @@
         window.__CHOICES_UNITS = choicesUnitCache[n];
       }
     };
-    s.onerror = function () { choicesCache[n] = {}; choicesUnitCache[n] = {}; };
+    s.onerror = function () { choicesPending[n] = false; choicesCache[n] = {}; choicesUnitCache[n] = {}; };
     document.body.appendChild(s);
+  }
+
+  function scheduleIdle(fn) {
+    if (window.requestIdleCallback) window.requestIdleCallback(fn, { timeout: 1800 });
+    else setTimeout(fn, 80);
+  }
+
+  function prefetchScript(src) {
+    if (prefetchedScripts[src]) return;
+    prefetchedScripts[src] = true;
+    var link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.as = 'script';
+    link.href = src;
+    document.head.appendChild(link);
+  }
+
+  function prefetchOtherDumps(current) {
+    scheduleIdle(function () {
+      for (var i = 0; i < CHAPTERS.length; i++) {
+        var c = CHAPTERS[i];
+        if (!c.available || c.n === current || dumpCache[c.n]) continue;
+        prefetchScript('chapters/ch' + c.n + '/dump.js');
+      }
+    });
   }
 
   function showLoading(n) {
@@ -651,22 +689,45 @@
 
   function loadChapter(n) {
     n = Number(n);
+    var seq = ++loadSeq;
     curChapter = n;
     if (document.body) document.body.classList.toggle('dump-ch5', n === 5);
     setCurDlg(dlgCache[n] !== undefined ? dlgCache[n] : null);
     if (els.heroChapter) els.heroChapter.textContent = 'ГЛАВА ' + n;
-    if (dumpCache[n]) { setData(dumpCache[n]); loadDialogues(n); loadChoices(n); return; }
+    if (dumpCache[n]) {
+      setData(dumpCache[n]);
+      scheduleIdle(function () { if (curChapter === n && loadSeq === seq) { loadDialogues(n); loadChoices(n); } });
+      prefetchOtherDumps(n);
+      return;
+    }
     showLoading(n);
+    if (dumpPending[n]) return;
     window.__DUMP = null;
+    dumpPending[n] = true;
     var s = document.createElement('script');
+    var timedOut = false;
+    var timer = setTimeout(function () {
+      timedOut = true;
+      dumpPending[n] = false;
+      if (curChapter === n && !dumpCache[n]) showError('Дамп Главы ' + n + ' грузится слишком долго. Проверьте соединение и выберите главу ещё раз.');
+    }, 25000);
+    s.async = true;
     s.src = 'chapters/ch' + n + '/dump.js';
     s.onload = function () {
+      clearTimeout(timer);
+      dumpPending[n] = false;
       var rows = (window.__DUMP && window.__DUMP.rows) || [];
       dumpCache[n] = rows;
-      if (curChapter === n) { setData(rows); loadDialogues(n); loadChoices(n); }
+      if (curChapter === n) {
+        setData(rows);
+        scheduleIdle(function () { if (curChapter === n) { loadDialogues(n); loadChoices(n); } });
+        prefetchOtherDumps(n);
+      }
     };
     s.onerror = function () {
-      if (curChapter === n) showError('Не удалось загрузить дамп Главы ' + n + '. Файл chapters/ch' + n + '/dump.js не найден.');
+      clearTimeout(timer);
+      dumpPending[n] = false;
+      if (!timedOut && curChapter === n) showError('Не удалось загрузить дамп Главы ' + n + '. Файл chapters/ch' + n + '/dump.js не найден.');
     };
     document.body.appendChild(s);
   }

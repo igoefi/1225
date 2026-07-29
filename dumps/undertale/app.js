@@ -63,6 +63,42 @@
     return state.mode.case ? value : value.toLowerCase();
   }
 
+  function normalizeSearchText(value) {
+    return normalize(value)
+      .replace(/\u00a0/g, ' ')
+      .replace(/[\u2018\u2019\u201b\u2032]/g, "'")
+      .replace(/[\u201c\u201d\u201e\u2033]/g, '"')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function escapeRegex(value) {
+    return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function plainPatternSource(value) {
+    var source = '';
+    var pendingSpace = false;
+    value = String(value == null ? '' : value).trim();
+    for (var i = 0; i < value.length; i++) {
+      var ch = value.charAt(i);
+      if (/\s|\u00a0/.test(ch)) {
+        pendingSpace = true;
+        continue;
+      }
+      if (pendingSpace && source) source += '\\s+';
+      pendingSpace = false;
+      if (/['\u2018\u2019\u201b\u2032]/.test(ch)) {
+        source += "['\\u2018\\u2019\\u201b\\u2032]";
+      } else if (/["\u201c\u201d\u201e\u2033]/.test(ch)) {
+        source += '["\\u201c\\u201d\\u201e\\u2033]';
+      } else {
+        source += escapeRegex(ch);
+      }
+    }
+    return source;
+  }
+
   function normForDup(value) {
     return String(value || '').normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
   }
@@ -116,10 +152,10 @@
       }
     }
     if (state.mode.word) {
-      var safe = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var safe = plainPatternSource(query);
       return new RegExp('(^|[^A-Za-zА-Яа-яЁё0-9_])' + safe + '(?=$|[^A-Za-zА-Яа-яЁё0-9_])', flags);
     }
-    return normalize(query);
+    return normalizeSearchText(query);
   }
 
   function testValue(value, matcher) {
@@ -129,7 +165,7 @@
       matcher.lastIndex = 0;
       return matcher.test(value);
     }
-    return normalize(value).indexOf(matcher) !== -1;
+    return normalizeSearchText(value).indexOf(matcher) !== -1;
   }
 
   function rowMatches(row, matcher) {
@@ -163,7 +199,7 @@
       if (state.mode.regex) {
         pattern = new RegExp(query, flags);
       } else {
-        var safe = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        var safe = plainPatternSource(query);
         pattern = wordMode
           ? new RegExp('(^|[^A-Za-zА-Яа-яЁё0-9_])(' + safe + ')(?=$|[^A-Za-zА-Яа-яЁё0-9_])', flags)
           : new RegExp(safe, flags);

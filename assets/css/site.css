@@ -751,6 +751,17 @@ body.note-bite-page .note-page::after {
   text-align: center;
 }
 
+.bite-audio.is-mobile-bgm-disabled {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  width: min(220px, calc(100vw - 20px));
+}
+
+.bite-audio.is-mobile-bgm-disabled .bite-audio__volume,
+.bite-audio.is-mobile-bgm-disabled .bite-audio__toggle {
+  display: none;
+}
+
 .bite-audio.is-rail-compact {
   gap: 6px;
 }

@@ -10,6 +10,26 @@
   const articleTracks = [...document.querySelectorAll("[data-note-track]")];
   if (!audio || !toggle || !label || !volumeInput || !volumeOutput || !controls) return;
 
+  const mobileBgmDisabled = window.matchMedia(
+    "(hover: none) and (pointer: coarse)",
+  ).matches;
+  const desktopSource = audio.dataset.desktopSrc;
+
+  if (mobileBgmDisabled) {
+    controls.classList.add("is-mobile-bgm-disabled");
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+    toggle.disabled = true;
+    volumeInput.disabled = true;
+    return;
+  }
+
+  if (desktopSource && !audio.hasAttribute("src")) {
+    audio.src = desktopSource;
+    audio.preload = "auto";
+  }
+
   const syncControlsLayout = () => {
     const coarsePointer = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
     if (coarsePointer || !article) {

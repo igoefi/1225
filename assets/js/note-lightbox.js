@@ -1,5 +1,7 @@
 (() => {
-  const images = Array.from(document.querySelectorAll('.note-article .note-figure img'));
+  const images = Array.from(
+    document.querySelectorAll('.note-article .note-figure img:not([data-lightbox-skip])')
+  );
   if (!images.length) return;
 
   let index = 0;
@@ -9,11 +11,16 @@
   let drag = null;
   let suppressClickZoom = false;
   let suppressContextMenu = false;
+  let opener = null;
+  let openScrollX = 0;
+  let openScrollY = 0;
 
   const overlay = document.createElement('div');
   overlay.className = 'note-lightbox';
   overlay.hidden = true;
   overlay.innerHTML = [
+    '<button class="note-lightbox__locate" type="button" title="Перейти к изображению в статье" aria-label="Перейти к изображению в статье"><span class="note-lightbox__locate-icon" aria-hidden="true">⌖</span><span class="note-lightbox__locate-label">К фото в статье</span></button>',
+    '<output class="note-lightbox__counter" aria-live="polite"></output>',
     '<button class="note-lightbox__close" type="button" aria-label="Закрыть">×</button>',
     '<button class="note-lightbox__nav note-lightbox__nav--prev" type="button" aria-label="Предыдущее изображение"><span>&lt;</span></button>',
     '<button class="note-lightbox__nav note-lightbox__nav--next" type="button" aria-label="Следующее изображение"><span>&gt;</span></button>',
@@ -28,6 +35,8 @@
 
   const stage = overlay.querySelector('.note-lightbox__stage');
   const image = overlay.querySelector('.note-lightbox__image');
+  const counter = overlay.querySelector('.note-lightbox__counter');
+  const locateButton = overlay.querySelector('.note-lightbox__locate');
   const closeButton = overlay.querySelector('.note-lightbox__close');
   const prevButton = overlay.querySelector('.note-lightbox__nav--prev');
   const nextButton = overlay.querySelector('.note-lightbox__nav--next');
@@ -53,20 +62,33 @@
     const source = images[index];
     image.src = source.currentSrc || source.src;
     image.alt = source.alt || '';
+    counter.textContent = `${index + 1} / ${images.length}`;
     resetView();
   };
 
   const open = nextIndex => {
+    opener = images[nextIndex];
+    openScrollX = window.scrollX;
+    openScrollY = window.scrollY;
     show(nextIndex);
     overlay.hidden = false;
     document.body.classList.add('note-lightbox-open');
     closeButton.focus();
   };
 
-  const close = () => {
+  const close = (restoreReadingPosition = true) => {
     overlay.hidden = true;
     document.body.classList.remove('note-lightbox-open');
-    images[index].focus();
+    if (!restoreReadingPosition) return;
+    window.scrollTo(openScrollX, openScrollY);
+    opener?.focus({ preventScroll: true });
+  };
+
+  const locateInArticle = () => {
+    const target = images[index];
+    close(false);
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.focus({ preventScroll: true });
   };
 
   const zoom = delta => {
@@ -94,6 +116,7 @@
   });
 
   closeButton.addEventListener('click', close);
+  locateButton.addEventListener('click', locateInArticle);
   prevButton.addEventListener('click', () => show(index - 1));
   nextButton.addEventListener('click', () => show(index + 1));
   image.addEventListener('click', event => {

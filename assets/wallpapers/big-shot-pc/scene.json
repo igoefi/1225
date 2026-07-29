@@ -1,0 +1,2218 @@
+{
+	"camera" : 
+	{
+		"center" : "-639.29871 145.09827 -1.00000",
+		"eye" : "-639.29871 145.09827 0.00000",
+		"up" : "0.00000 1.00000 0.00000"
+	},
+	"general" : 
+	{
+		"ambientcolor" : "0.30000 0.30000 0.30000",
+		"bloom" : false,
+		"bloomhdrfeather" : 0.1,
+		"bloomhdriterations" : 8,
+		"bloomhdrscatter" : 1.619,
+		"bloomhdrstrength" : 2.0,
+		"bloomhdrthreshold" : 1.0,
+		"bloomstrength" : 2.0,
+		"bloomthreshold" : 0.64999998,
+		"bloomtint" : "1.00000 1.00000 1.00000",
+		"camerafade" : true,
+		"cameraparallax" : false,
+		"cameraparallaxamount" : 0.5,
+		"cameraparallaxdelay" : 0.1,
+		"cameraparallaxmouseinfluence" : 0.5,
+		"camerapreview" : true,
+		"camerashake" : false,
+		"camerashakeamplitude" : 0.5,
+		"camerashakeroughness" : 1.0,
+		"camerashakespeed" : 3.0,
+		"clearcolor" : "0.70000 0.70000 0.70000",
+		"clearenabled" : true,
+		"farz" : 10000.0,
+		"fov" : 50.0,
+		"gravitydirection" : "0.00000 -1.00000 0.00000",
+		"gravitystrength" : 1.0,
+		"hdr" : false,
+		"nearz" : 0.0099999998,
+		"orthogonalprojection" : 
+		{
+			"height" : 1080,
+			"width" : 3840
+		},
+		"perspectiveoverridefov" : 90.0,
+		"skylightcolor" : "0.30000 0.30000 0.30000",
+		"winddirection" : "0.70700 0.70700 0.00000",
+		"windenabled" : false,
+		"windstrength" : 1.0,
+		"zoom" : 1.0
+	},
+	"objects" : 
+	[
+		{
+			"castshadow" : false,
+			"color" : "0.00000 0.00000 0.00000",
+			"id" : 60,
+			"image" : "models/solid_instance_model_9fa3b096.json",
+			"instance" : 
+			{
+				"combos" : 
+				{
+					"version" : 2
+				},
+				"id" : 62,
+				"textures" : [ "util/white" ]
+			},
+			"name" : "Solid Placeholder",
+			"origin" : "1865.22229 99.44482 0.00000",
+			"scale" : "16.46706 1.00000 1.00000",
+			"size" : "256.00000 256.00000"
+		},
+		{
+			"castshadow" : false,
+			"effects" : 
+			[
+				{
+					"file" : "effects/scroll/effect.json",
+					"id" : 88,
+					"name" : "",
+					"passes" : 
+					[
+						{
+							"constantshadervalues" : 
+							{
+								"repeat" : "2.1 1",
+								"speedx" : 0.5,
+								"speedy" : 0
+							},
+							"id" : 89
+						}
+					],
+					"visible" : true
+				}
+			],
+			"id" : 86,
+			"image" : "models/spambackground.json",
+			"name" : "spambackground",
+			"origin" : "1858.86230 593.59052 0.00000",
+			"scale" : "2.10000 1.00000 1.00000",
+			"size" : "1913.00000 1031.00000"
+		},
+		{
+			"id" : 66,
+			"maxtime" : 5.0,
+			"mintime" : 1.0,
+			"muteineditor" : false,
+			"name" : "splat.mp3",
+			"playbackmode" : "single",
+			"sound" : [ "sounds/splat.mp3" ],
+			"startsilent" : true,
+			"volume" : 1.0
+		},
+		{
+			"castshadow" : false,
+			"id" : 83,
+			"image" : "models/Annoying_Dog_overworld_car.json",
+			"name" : "Annoying_Dog_overworld_car",
+			"origin" : 
+			{
+				"animation" : 
+				{
+					"c0" : 
+					[
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -0.51334703,
+								"y" : -0.0
+							},
+							"frame" : -13,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -43.222691
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -1,
+								"y" : -151.03038
+							},
+							"frame" : 26,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 0.67256635,
+								"y" : 437.60086
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -346.81467
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -0.50442475,
+								"y" : -466.4397
+							},
+							"frame" : 139,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : 4.1277847
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 4332.7856
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -1,
+								"y" : -0.0
+							},
+							"frame" : 140,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 0.50033355,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 4317.5825
+						}
+					],
+					"c1" : 
+					[
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -0.50675678,
+								"y" : -0.0
+							},
+							"frame" : -9,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -19.488873
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -0.92500001,
+								"y" : -1.5203272
+							},
+							"frame" : 11,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : 1.2922781
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -4.2856002
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -0.67647058,
+								"y" : -0.2854566
+							},
+							"frame" : 28,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : 0.10074939
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -4.2856002
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -1,
+								"y" : -0.0
+							},
+							"frame" : 34,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 0.50200802,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -1.431034
+						}
+					],
+					"c2" : 
+					[
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -0.50675678,
+								"y" : -0.0
+							},
+							"frame" : -9,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 80.554649
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -0.92500001,
+								"y" : 3.5294111e-08
+							},
+							"frame" : 11,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : -2.9999995e-08
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 80.554649
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -0.85294116,
+								"y" : -1.5203272
+							},
+							"frame" : 28,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : 1.0731721
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 80.554649
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -1,
+								"y" : -0.0
+							},
+							"frame" : 40,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 0.50403225,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 95.757919
+						}
+					],
+					"options" : 
+					{
+						"fps" : 30,
+						"length" : 1500,
+						"mode" : "loop",
+						"wraploop" : null
+					},
+					"relative" : true
+				},
+				"value" : "94.59924 90.54337 0.00000"
+			},
+			"scale" : "-0.20000 0.20000 1.00000",
+			"size" : "360.00000 378.00000"
+		},
+		{
+			"angles" : "0.00000 -0.00000 0.10140",
+			"castshadow" : false,
+			"id" : 95,
+			"image" : "models/thebigshot.json",
+			"name" : "thebigshot",
+			"origin" : "1308.00049 629.95587 0.00000",
+			"scale" : "1.50000 1.50000 1.00000",
+			"size" : "596.00000 448.00000",
+			"visible" : 
+			{
+				"script" : "'use strict';\n\n// Created by Rusty\n\nexport var scriptProperties = createScriptProperties()\n    .addCheckbox({\n        name: 'isMovable',\n        label: 'Is movable',\n        value: false\n    })\n    .finish();\n\nconst storageName = \"storedPosOldSquareMIC\";\nlet isDragging = false;\nlet dragOffset;\n\nexport function cursorDown(event) {\n    isDragging = true;\n    dragOffset = thisLayer.origin.subtract(event.worldPosition);\n}\n\nexport function cursorUp(event) {\n    isDragging = false;\n    localStorage.set(storageName, thisLayer.origin);\n}\n\nexport function cursorMove(event) {\n    if (isDragging && scriptProperties.isMovable) {\n        thisLayer.origin = event.worldPosition.add(dragOffset);\n    }\n}\n\nexport function init() {\n    return localStorage.get(storageName) || thisLayer.origin;\n} \n",
+				"scriptproperties" : 
+				{
+					"isMovable" : true
+				},
+				"value" : true
+			}
+		},
+		{
+			"angles" : "0.00000 -0.00000 0.00000",
+			"castshadow" : false,
+			"effects" : 
+			[
+				{
+					"file" : "effects/workshop/2489075276/distortion_glitch/effect.json",
+					"id" : 218,
+					"name" : "",
+					"passes" : 
+					[
+						{
+							"constantshadervalues" : 
+							{
+								"Bounce X" : 1.25,
+								"Bounce Y" : 0,
+								"CA interlace X" : 1.15,
+								"CA interlace Y" : 0,
+								"Fault 1 multiplier" : 36.459999,
+								"Fault 1 scale" : 100,
+								"Fault 2 multiplier" : 6.25,
+								"Fault 2 scale" : 325.51999,
+								"Noise opacity" : 0.12,
+								"Noise speed" : 4.27,
+								"Opacity" : 1,
+								"Speed" : 1,
+								"Warp" : 0.0020000001
+							},
+							"id" : 219
+						}
+					],
+					"visible" : true
+				}
+			],
+			"id" : 207,
+			"image" : "models/7ntxouktzos71.json",
+			"name" : "7ntxouktzos71",
+			"origin" : "-0.98059 -9.82150 0.00000",
+			"parent" : 95,
+			"scale" : "0.70489 0.66667 1.00000",
+			"size" : "800.00000 600.00000"
+		},
+		{
+			"angles" : 
+			{
+				"animation" : 
+				{
+					"c0" : 
+					[
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -0.52631581,
+								"y" : -0.0
+							},
+							"frame" : 0,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.0067657381
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -1,
+								"y" : 0.031251661
+							},
+							"frame" : 1,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : -0.031251661
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.074373297
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -1,
+								"y" : -0.017410273
+							},
+							"frame" : 2,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : 0.017410273
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.30575088
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -1,
+								"y" : -0.001337723
+							},
+							"frame" : 3,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : 0.001337723
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.24847603
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -1,
+								"y" : -0.02163334
+							},
+							"frame" : 4,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : 0.02163334
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.29237366
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 5,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.46480945
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 6,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.18420465
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 7,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.47833055
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 8,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.27209198
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 9,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.47156999
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 10,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.19772577
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 11,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.47833055
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 12,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.22476797
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 13,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.47833055
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 14,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.25857085
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 15,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.48509118
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 16,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.19096521
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 17,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.45804888
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 18,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.20448634
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 19,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.44452775
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 20,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.0084300004
+						}
+					],
+					"c1" : 
+					[
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -0.52631581,
+								"y" : -0.0
+							},
+							"frame" : 0,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.61521643
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -1,
+								"y" : 0.0040634158
+							},
+							"frame" : 1,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : -0.0040634158
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.25013375
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -1,
+								"y" : 0.0057542799
+							},
+							"frame" : 2,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : -0.0057542799
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.57458228
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -1,
+								"y" : -0.0037180111
+							},
+							"frame" : 3,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : 0.0037180111
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.30767655
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -1,
+								"y" : -0.0027044569
+							},
+							"frame" : 4,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : 0.0027044569
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.6117624
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 5,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.28063196
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 6,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.30753705
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 7,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.15894184
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 8,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.28049478
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 9,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.17922352
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 10,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.26021311
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 11,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.61866015
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 12,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.43599316
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 13,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.39555156
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 14,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.16557521
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 15,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.28062657
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 16,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.016960001
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 17,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.016960001
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 18,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.077805072
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 19,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.077809997
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 20,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.077809997
+						}
+					],
+					"c2" : 
+					[
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : -0.52631581,
+								"y" : -0.0
+							},
+							"frame" : 0,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : true,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.05408968
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"x" : -0.9165746,
+								"y" : 0.002253521
+							},
+							"frame" : 1,
+							"front" : 
+							{
+								"enabled" : true,
+								"x" : 0.9165746,
+								"y" : -0.002253521
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.23662296
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 2,
+							"front" : 
+							{
+								"enabled" : true,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.074675538
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 3,
+							"front" : 
+							{
+								"enabled" : true,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : false,
+							"value" : 0.36570233
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"x" : -0.93852866,
+								"y" : -0.0045070425
+							},
+							"frame" : 4,
+							"front" : 
+							{
+								"enabled" : true,
+								"x" : 0.93852866,
+								"y" : 0.0045070425
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.10880099
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 5,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.21697281
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 6,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.014157183
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 7,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.10204141
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 8,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.1007769
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 9,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.088515773
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 10,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.28331098
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 11,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.12105648
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 12,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.1493665
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 13,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.080489159
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 14,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.10204521
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 15,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.18189821
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 16,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.37794635
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 17,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.012879577
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 18,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.23597859
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 19,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : 0.1696538
+						},
+						{
+							"back" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : -1,
+								"y" : 0
+							},
+							"frame" : 20,
+							"front" : 
+							{
+								"enabled" : true,
+								"magic" : false,
+								"x" : 1,
+								"y" : 0
+							},
+							"lockangle" : true,
+							"locklength" : true,
+							"value" : -0.012885211
+						}
+					],
+					"options" : 
+					{
+						"fps" : 10,
+						"length" : 20,
+						"mode" : "loop",
+						"wraploop" : null
+					},
+					"relative" : true
+				},
+				"value" : "0.00000 0.00000 0.00000"
+			},
+			"castshadow" : false,
+			"id" : 114,
+			"image" : "models/specildealphone.json",
+			"name" : "specildealphone",
+			"origin" : "1677.86523 251.30945 0.00000",
+			"scale" : "1.50000 1.50000 1.00000",
+			"size" : "253.00000 225.00000",
+			"visible" : 
+			{
+				"script" : "'use strict';\n\n// Created by Rusty\n\nexport var scriptProperties = createScriptProperties()\n    .addCheckbox({\n        name: 'isMovable',\n        label: 'Is movable',\n        value: false\n    })\n    .finish();\n\nconst storageName = \"storedPosOldSquareMIC\";\nlet isDragging = false;\nlet dragOffset;\n\nexport function cursorDown(event) {\n    isDragging = true;\n    dragOffset = thisLayer.origin.subtract(event.worldPosition);\n}\n\nexport function cursorUp(event) {\n    isDragging = false;\n    localStorage.set(storageName, thisLayer.origin);\n}\n\nexport function cursorMove(event) {\n    if (isDragging && scriptProperties.isMovable) {\n        thisLayer.origin = event.worldPosition.add(dragOffset);\n    }\n}\n\nexport function init() {\n    return localStorage.get(storageName) || thisLayer.origin;\n} \n",
+				"scriptproperties" : 
+				{
+					"isMovable" : true
+				},
+				"value" : true
+			}
+		},
+		{
+			"angles" : "0.00000 -0.00000 0.00347",
+			"castshadow" : false,
+			"id" : 81,
+			"image" : "models/krisbanana.json",
+			"name" : "krisbanana",
+			"origin" : "220.76859 545.82880 0.00000",
+			"scale" : "1.50000 1.50000 1.00000",
+			"size" : "258.00000 181.00000",
+			"visible" : 
+			{
+				"script" : "'use strict';\n\n// Created by Rusty\n\nexport var scriptProperties = createScriptProperties()\n    .addCheckbox({\n        name: 'isMovable',\n        label: 'Is movable',\n        value: false\n    })\n    .finish();\n\nconst storageName = \"storedPosOldSquareMIC\";\nlet isDragging = false;\nlet dragOffset;\n\nexport function cursorDown(event) {\n    isDragging = true;\n    dragOffset = thisLayer.origin.subtract(event.worldPosition);\n}\n\nexport function cursorUp(event) {\n    isDragging = false;\n    localStorage.set(storageName, thisLayer.origin);\n}\n\nexport function cursorMove(event) {\n    if (isDragging && scriptProperties.isMovable) {\n        thisLayer.origin = event.worldPosition.add(dragOffset);\n    }\n}\n\nexport function init() {\n    return localStorage.get(storageName) || thisLayer.origin;\n} \n",
+				"scriptproperties" : 
+				{
+					"isMovable" : true
+				},
+				"value" : true
+			}
+		},
+		{
+			"angles" : "-0.00000 -0.00000 -0.00347",
+			"castshadow" : false,
+			"id" : 85,
+			"image" : "models/162241.json",
+			"name" : "162241",
+			"origin" : "-4.39494 -0.34079 0.00000",
+			"parent" : 81,
+			"scale" : "0.80000 0.80000 1.00000",
+			"size" : "148.00000 125.00000",
+			"visible" : 
+			{
+				"script" : "'use strict';\n/** This script plays a sound from a specified layer when the current object is clicked. */\n\n/**\n * Replace \"PLACEHOLDER\" with the name of your sound layer.\n * Please note: Your sound layer must use sound mode 'single' and 'start silent' must be enabled.\n */\nconst SOUND_LAYER_NAME = 'splat.mp3';\n\n/**\n * @param {CursorEvent} event\n */\nexport function cursorClick(event) {\n\tthisScene.getLayer(SOUND_LAYER_NAME).play();\n}\n",
+				"value" : true
+			}
+		},
+		{
+			"angles" : "-0.00000 -0.00000 -0.06629",
+			"castshadow" : false,
+			"id" : 233,
+			"image" : "models/thebigshot.json",
+			"name" : "thebigshot",
+			"origin" : "2714.50537 664.68567 0.00000",
+			"scale" : "1.50000 1.50000 1.00000",
+			"size" : "596.00000 448.00000",
+			"visible" : 
+			{
+				"script" : "'use strict';\n\n// Created by Rusty\n\nexport var scriptProperties = createScriptProperties()\n    .addCheckbox({\n        name: 'isMovable',\n        label: 'Is movable',\n        value: false\n    })\n    .finish();\n\nconst storageName = \"storedPosOldSquareMIC\";\nlet isDragging = false;\nlet dragOffset;\n\nexport function cursorDown(event) {\n    isDragging = true;\n    dragOffset = thisLayer.origin.subtract(event.worldPosition);\n}\n\nexport function cursorUp(event) {\n    isDragging = false;\n    localStorage.set(storageName, thisLayer.origin);\n}\n\nexport function cursorMove(event) {\n    if (isDragging && scriptProperties.isMovable) {\n        thisLayer.origin = event.worldPosition.add(dragOffset);\n    }\n}\n\nexport function init() {\n    return localStorage.get(storageName) || thisLayer.origin;\n} \n",
+				"scriptproperties" : 
+				{
+					"isMovable" : true
+				},
+				"value" : true
+			}
+		},
+		{
+			"angles" : "0.00000 -0.00000 0.00000",
+			"castshadow" : false,
+			"effects" : 
+			[
+				{
+					"file" : "effects/workshop/2489075276/distortion_glitch/effect.json",
+					"id" : 170,
+					"name" : "",
+					"passes" : 
+					[
+						{
+							"constantshadervalues" : 
+							{
+								"Bounce X" : 1.25,
+								"Bounce Y" : 0,
+								"CA interlace X" : 1.15,
+								"CA interlace Y" : 0,
+								"Fault 1 multiplier" : 36.459999,
+								"Fault 1 scale" : 100,
+								"Fault 2 multiplier" : 6.25,
+								"Fault 2 scale" : 325.51999,
+								"Noise opacity" : 0.12,
+								"Noise speed" : 4.27,
+								"Opacity" : 1,
+								"Speed" : 1,
+								"Warp" : 0.0020000001
+							},
+							"id" : 171
+						}
+					],
+					"visible" : true
+				}
+			],
+			"id" : 161,
+			"image" : "models/Screenshot 2025-06-09 191116.json",
+			"name" : "Screenshot 2025-06-09 191116",
+			"origin" : "1.30276 -10.70165 0.00000",
+			"parent" : 233,
+			"scale" : "0.85805 1.02424 1.00000",
+			"size" : "646.00000 396.00000"
+		},
+		{
+			"castshadow" : false,
+			"id" : 160,
+			"image" : "models/boobtube.json",
+			"name" : "boobtube",
+			"origin" : "1652.74219 803.76172 0.00000",
+			"scale" : "1.50000 1.50000 1.16935",
+			"size" : "334.00000 326.00000",
+			"visible" : 
+			{
+				"script" : "'use strict';\n\n// Created by Rusty\n\nexport var scriptProperties = createScriptProperties()\n    .addCheckbox({\n        name: 'isMovable',\n        label: 'Is movable',\n        value: false\n    })\n    .finish();\n\nconst storageName = \"storedPosOldSquareMIC\";\nlet isDragging = false;\nlet dragOffset;\n\nexport function cursorDown(event) {\n    isDragging = true;\n    dragOffset = thisLayer.origin.subtract(event.worldPosition);\n}\n\nexport function cursorUp(event) {\n    isDragging = false;\n    localStorage.set(storageName, thisLayer.origin);\n}\n\nexport function cursorMove(event) {\n    if (isDragging && scriptProperties.isMovable) {\n        thisLayer.origin = event.worldPosition.add(dragOffset);\n    }\n}\n\nexport function init() {\n    return localStorage.get(storageName) || thisLayer.origin;\n} \n",
+				"scriptproperties" : 
+				{
+					"isMovable" : true
+				},
+				"value" : true
+			}
+		},
+		{
+			"angles" : "0.00000 -0.00000 0.00000",
+			"castshadow" : false,
+			"id" : 174,
+			"image" : "models/ezgif-4acf55e5ed35eb.json",
+			"name" : "ezgif-4acf55e5ed35eb",
+			"origin" : "-1.42143 31.02630 0.00000",
+			"parent" : 160,
+			"scale" : "0.53925 0.57111 0.85518",
+			"size" : "498.00000 305.00000"
+		},
+		{
+			"castshadow" : false,
+			"id" : 65,
+			"image" : "models/queenmessage.json",
+			"name" : "queenmessage",
+			"origin" : "2642.46777 300.37180 0.00000",
+			"scale" : "1.50000 1.50000 1.00000",
+			"size" : "271.00000 299.00000",
+			"visible" : 
+			{
+				"script" : "'use strict';\n\n// Created by Rusty\n\nexport var scriptProperties = createScriptProperties()\n    .addCheckbox({\n        name: 'isMovable',\n        label: 'Is movable',\n        value: false\n    })\n    .finish();\n\nconst storageName = \"storedPosOldSquareMIC\";\nlet isDragging = false;\nlet dragOffset;\n\nexport function cursorDown(event) {\n    isDragging = true;\n    dragOffset = thisLayer.origin.subtract(event.worldPosition);\n}\n\nexport function cursorUp(event) {\n    isDragging = false;\n    localStorage.set(storageName, thisLayer.origin);\n}\n\nexport function cursorMove(event) {\n    if (isDragging && scriptProperties.isMovable) {\n        thisLayer.origin = event.worldPosition.add(dragOffset);\n    }\n}\n\nexport function init() {\n    return localStorage.get(storageName) || thisLayer.origin;\n} \n",
+				"scriptproperties" : 
+				{
+					"isMovable" : true
+				},
+				"value" : true
+			}
+		},
+		{
+			"castshadow" : false,
+			"id" : 241,
+			"image" : "models/spamtonplush.json",
+			"name" : "spamtonplush",
+			"origin" : "634.75970 290.19348 0.00000",
+			"size" : "797.00000 443.00000",
+			"visible" : 
+			{
+				"script" : "'use strict';\n\n// Created by Rusty\n\nexport var scriptProperties = createScriptProperties()\n    .addCheckbox({\n        name: 'isMovable',\n        label: 'Is movable',\n        value: false\n    })\n    .finish();\n\nconst storageName = \"storedPosOldSquareMIC\";\nlet isDragging = false;\nlet dragOffset;\n\nexport function cursorDown(event) {\n    isDragging = true;\n    dragOffset = thisLayer.origin.subtract(event.worldPosition);\n}\n\nexport function cursorUp(event) {\n    isDragging = false;\n    localStorage.set(storageName, thisLayer.origin);\n}\n\nexport function cursorMove(event) {\n    if (isDragging && scriptProperties.isMovable) {\n        thisLayer.origin = event.worldPosition.add(dragOffset);\n    }\n}\n\nexport function init() {\n    return localStorage.get(storageName) || thisLayer.origin;\n} \n",
+				"scriptproperties" : 
+				{
+					"isMovable" : true
+				},
+				"value" : true
+			}
+		},
+		{
+			"castshadow" : false,
+			"effects" : 
+			[
+				{
+					"file" : "effects/vhs/effect.json",
+					"id" : 68,
+					"name" : "",
+					"passes" : 
+					[
+						{
+							"combos" : 
+							{
+								"BLENDMODE" : 0
+							},
+							"constantshadervalues" : 
+							{
+								"artifacts" : 1.55,
+								"chromatic" : 0.81,
+								"distortionspeed" : 1,
+								"distortionstrength" : 1,
+								"distortionwidth" : 1,
+								"scale" : 0.0099999998,
+								"strength" : 1.21,
+								"tracking" : 0.51999998
+							},
+							"id" : 0
+						}
+					],
+					"visible" : true
+				}
+			],
+			"id" : 189,
+			"image" : "models/worms.json",
+			"name" : "worms",
+			"origin" : "1347.37402 262.48636 0.00000",
+			"scale" : "1.50000 1.50000 1.00000",
+			"size" : "253.00000 156.00000",
+			"visible" : 
+			{
+				"script" : "'use strict';\n\n// Created by Rusty\n\nexport var scriptProperties = createScriptProperties()\n    .addCheckbox({\n        name: 'isMovable',\n        label: 'Is movable',\n        value: false\n    })\n    .finish();\n\nconst storageName = \"storedPosOldSquareMIC\";\nlet isDragging = false;\nlet dragOffset;\n\nexport function cursorDown(event) {\n    isDragging = true;\n    dragOffset = thisLayer.origin.subtract(event.worldPosition);\n}\n\nexport function cursorUp(event) {\n    isDragging = false;\n    localStorage.set(storageName, thisLayer.origin);\n}\n\nexport function cursorMove(event) {\n    if (isDragging && scriptProperties.isMovable) {\n        thisLayer.origin = event.worldPosition.add(dragOffset);\n    }\n}\n\nexport function init() {\n    return localStorage.get(storageName) || thisLayer.origin;\n} \n",
+				"scriptproperties" : 
+				{
+					"isMovable" : true
+				},
+				"value" : true
+			}
+		},
+		{
+			"castshadow" : false,
+			"effects" : 
+			[
+				{
+					"file" : "effects/vhs/effect.json",
+					"id" : 155,
+					"name" : "",
+					"passes" : 
+					[
+						{
+							"combos" : 
+							{
+								"BLENDMODE" : 0
+							},
+							"constantshadervalues" : 
+							{
+								"artifacts" : 1.55,
+								"chromatic" : 0.81,
+								"distortionspeed" : 1,
+								"distortionstrength" : 1,
+								"distortionwidth" : 1,
+								"scale" : 0.0099999998,
+								"strength" : 1.21,
+								"tracking" : 0.51999998
+							},
+							"id" : 156
+						}
+					],
+					"visible" : true
+				}
+			],
+			"id" : 154,
+			"image" : "models/worms.json",
+			"name" : "worms",
+			"origin" : "2964.91309 233.91559 0.00000",
+			"scale" : "1.50000 1.50000 1.00000",
+			"size" : "253.00000 156.00000",
+			"visible" : 
+			{
+				"script" : "'use strict';\n\n// Created by Rusty\n\nexport var scriptProperties = createScriptProperties()\n    .addCheckbox({\n        name: 'isMovable',\n        label: 'Is movable',\n        value: false\n    })\n    .finish();\n\nconst storageName = \"storedPosOldSquareMIC\";\nlet isDragging = false;\nlet dragOffset;\n\nexport function cursorDown(event) {\n    isDragging = true;\n    dragOffset = thisLayer.origin.subtract(event.worldPosition);\n}\n\nexport function cursorUp(event) {\n    isDragging = false;\n    localStorage.set(storageName, thisLayer.origin);\n}\n\nexport function cursorMove(event) {\n    if (isDragging && scriptProperties.isMovable) {\n        thisLayer.origin = event.worldPosition.add(dragOffset);\n    }\n}\n\nexport function init() {\n    return localStorage.get(storageName) || thisLayer.origin;\n} \n",
+				"scriptproperties" : 
+				{
+					"isMovable" : true
+				},
+				"value" : true
+			}
+		},
+		{
+			"angles" : "-0.00000 -0.00000 -0.16268",
+			"castshadow" : false,
+			"effects" : 
+			[
+				{
+					"file" : "effects/vhs/effect.json",
+					"id" : 120,
+					"name" : "",
+					"passes" : 
+					[
+						{
+							"combos" : 
+							{
+								"BLENDMODE" : 0
+							},
+							"constantshadervalues" : 
+							{
+								"artifacts" : 1.55,
+								"chromatic" : 0.81,
+								"distortionspeed" : 1.0,
+								"distortionstrength" : 1.0,
+								"distortionwidth" : 1.0,
+								"scale" : 0.0099999998,
+								"strength" : 1.21,
+								"tracking" : 0.51999998
+							},
+							"id" : 121
+						}
+					],
+					"visible" : true
+				}
+			],
+			"id" : 119,
+			"image" : "models/98.json",
+			"name" : "98",
+			"origin" : "950.73047 520.17505 0.00000",
+			"scale" : 
+			{
+				"script" : "'use strict';\n\n/*\n * Adding new properties to the editor so you can tweak these values in the editor\n */\nexport var scriptProperties = createScriptProperties()\n\t.addSlider({\n\t\tname: 'frequency',\n\t\tlabel: 'ui_editor_properties_audio_frequency',\n\t\tvalue: 0,\n\t\tmin: 0,\n\t\tmax: 15,\n\t\tinteger: true\n\t})\n\t.addSlider({\n\t\tname: 'smoothing',\n\t\tlabel: 'ui_editor_properties_audio_response',\n\t\tvalue: 15,\n\t\tmin: 0,\n\t\tmax: 25,\n\t\tinteger: false\n\t})\n\t.addSlider({\n\t\tname: 'minvalue',\n\t\tlabel: 'ui_editor_properties_min',\n\t\tvalue: 0.8,\n\t\tmin: 0,\n\t\tmax: 3,\n\t\tinteger: false\n\t})\n\t.addSlider({\n\t\tname: 'maxvalue',\n\t\tlabel: 'ui_editor_properties_max',\n\t\tvalue: 1.2,\n\t\tmin: 0,\n\t\tmax: 3,\n\t\tinteger: false\n\t})\n\t.finish();\n\n/**\n * This creates a permanent link to the audio response data.\n */\nconst audioBuffer = engine.registerAudioBuffers(engine.AUDIO_RESOLUTION_16);\nlet smoothValue = 0;\nlet initialValue;\n\n/**\n * Calculate new audio-scaled value\n */\nexport function update() {\n\tconst valueDelta = scriptProperties.maxvalue - scriptProperties.minvalue;\n\tconst audioDelta = audioBuffer.average[scriptProperties.frequency] - smoothValue;\n\t\n\tsmoothValue += audioDelta * Math.min(1.0, engine.frametime * scriptProperties.smoothing);\n\tsmoothValue = Math.min(1.0, smoothValue);\n\n\treturn initialValue * (smoothValue * valueDelta + scriptProperties.minvalue);\n}\n\nexport function init(value) {\n\tinitialValue = (typeof value === 'number') ? value : value.x;\n}\n",
+				"scriptproperties" : 
+				{
+					"frequency" : 1,
+					"maxvalue" : 1.4299999,
+					"minvalue" : 1.03,
+					"smoothing" : 15
+				},
+				"value" : "1.50000 1.50000 1.00000"
+			},
+			"size" : "355.00000 186.00000",
+			"visible" : 
+			{
+				"script" : "'use strict';\n\n// Created by Rusty\n\nexport var scriptProperties = createScriptProperties()\n    .addCheckbox({\n        name: 'isMovable',\n        label: 'Is movable',\n        value: false\n    })\n    .finish();\n\nconst storageName = \"storedPosOldSquareMIC\";\nlet isDragging = false;\nlet dragOffset;\n\nexport function cursorDown(event) {\n    isDragging = true;\n    dragOffset = thisLayer.origin.subtract(event.worldPosition);\n}\n\nexport function cursorUp(event) {\n    isDragging = false;\n    localStorage.set(storageName, thisLayer.origin);\n}\n\nexport function cursorMove(event) {\n    if (isDragging && scriptProperties.isMovable) {\n        thisLayer.origin = event.worldPosition.add(dragOffset);\n    }\n}\n\nexport function init() {\n    return localStorage.get(storageName) || thisLayer.origin;\n} \n",
+				"scriptproperties" : 
+				{
+					"isMovable" : true
+				},
+				"value" : true
+			}
+		},
+		{
+			"angles" : "-0.00000 -0.00000 -0.00709",
+			"castshadow" : false,
+			"effects" : 
+			[
+				{
+					"file" : "effects/vhs/effect.json",
+					"id" : 167,
+					"name" : "",
+					"passes" : 
+					[
+						{
+							"combos" : 
+							{
+								"BLENDMODE" : 0
+							},
+							"constantshadervalues" : 
+							{
+								"artifacts" : 1.55,
+								"chromatic" : 0.81,
+								"distortionspeed" : 1.0,
+								"distortionstrength" : 1.0,
+								"distortionwidth" : 1.0,
+								"scale" : 0.0099999998,
+								"strength" : 1.21,
+								"tracking" : 0.51999998
+							},
+							"id" : 168
+						}
+					],
+					"visible" : true
+				}
+			],
+			"id" : 166,
+			"image" : "models/98.json",
+			"name" : "98",
+			"origin" : "3175.35400 470.81122 0.00000",
+			"scale" : 
+			{
+				"script" : "'use strict';\n\n/*\n * Adding new properties to the editor so you can tweak these values in the editor\n */\nexport var scriptProperties = createScriptProperties()\n\t.addSlider({\n\t\tname: 'frequency',\n\t\tlabel: 'ui_editor_properties_audio_frequency',\n\t\tvalue: 0,\n\t\tmin: 0,\n\t\tmax: 15,\n\t\tinteger: true\n\t})\n\t.addSlider({\n\t\tname: 'smoothing',\n\t\tlabel: 'ui_editor_properties_audio_response',\n\t\tvalue: 15,\n\t\tmin: 0,\n\t\tmax: 25,\n\t\tinteger: false\n\t})\n\t.addSlider({\n\t\tname: 'minvalue',\n\t\tlabel: 'ui_editor_properties_min',\n\t\tvalue: 0.8,\n\t\tmin: 0,\n\t\tmax: 3,\n\t\tinteger: false\n\t})\n\t.addSlider({\n\t\tname: 'maxvalue',\n\t\tlabel: 'ui_editor_properties_max',\n\t\tvalue: 1.2,\n\t\tmin: 0,\n\t\tmax: 3,\n\t\tinteger: false\n\t})\n\t.finish();\n\n/**\n * This creates a permanent link to the audio response data.\n */\nconst audioBuffer = engine.registerAudioBuffers(engine.AUDIO_RESOLUTION_16);\nlet smoothValue = 0;\nlet initialValue;\n\n/**\n * Calculate new audio-scaled value\n */\nexport function update() {\n\tconst valueDelta = scriptProperties.maxvalue - scriptProperties.minvalue;\n\tconst audioDelta = audioBuffer.average[scriptProperties.frequency] - smoothValue;\n\t\n\tsmoothValue += audioDelta * Math.min(1.0, engine.frametime * scriptProperties.smoothing);\n\tsmoothValue = Math.min(1.0, smoothValue);\n\n\treturn initialValue * (smoothValue * valueDelta + scriptProperties.minvalue);\n}\n\nexport function init(value) {\n\tinitialValue = (typeof value === 'number') ? value : value.x;\n}\n",
+				"scriptproperties" : 
+				{
+					"frequency" : 1,
+					"maxvalue" : 1.4299999,
+					"minvalue" : 1.03,
+					"smoothing" : 15
+				},
+				"value" : "1.50000 1.50000 1.00000"
+			},
+			"size" : "355.00000 186.00000",
+			"visible" : 
+			{
+				"script" : "'use strict';\n\n// Created by Rusty\n\nexport var scriptProperties = createScriptProperties()\n    .addCheckbox({\n        name: 'isMovable',\n        label: 'Is movable',\n        value: false\n    })\n    .finish();\n\nconst storageName = \"storedPosOldSquareMIC\";\nlet isDragging = false;\nlet dragOffset;\n\nexport function cursorDown(event) {\n    isDragging = true;\n    dragOffset = thisLayer.origin.subtract(event.worldPosition);\n}\n\nexport function cursorUp(event) {\n    isDragging = false;\n    localStorage.set(storageName, thisLayer.origin);\n}\n\nexport function cursorMove(event) {\n    if (isDragging && scriptProperties.isMovable) {\n        thisLayer.origin = event.worldPosition.add(dragOffset);\n    }\n}\n\nexport function init() {\n    return localStorage.get(storageName) || thisLayer.origin;\n} \n",
+				"scriptproperties" : 
+				{
+					"isMovable" : true
+				},
+				"value" : true
+			}
+		},
+		{
+			"alpha" : 0.81,
+			"anchor" : "none",
+			"backgroundbrightness" : 1.0,
+			"backgroundcolor" : "0.00000 0.00000 0.00000",
+			"blockalign" : false,
+			"castshadow" : false,
+			"depthtest" : "enabled",
+			"font" : "fonts/8bitOperatorPlus8-Regular.ttf",
+			"horizontalalign" : "center",
+			"id" : 164,
+			"limitrows" : false,
+			"limituseellipsis" : false,
+			"limitwidth" : false,
+			"maxrows" : 1,
+			"maxwidth" : 500.0,
+			"name" : "Horloge",
+			"opaquebackground" : false,
+			"origin" : "535.91370 1024.70898 0.00000",
+			"padding" : 32,
+			"pointsize" : 
+			{
+				"script" : "'use strict';\n\n/*\n * Adding new properties to the editor so you can tweak these values in the editor\n */\nexport var scriptProperties = createScriptProperties()\n\t.addSlider({\n\t\tname: 'frequency',\n\t\tlabel: 'ui_editor_properties_audio_frequency',\n\t\tvalue: 0,\n\t\tmin: 0,\n\t\tmax: 15,\n\t\tinteger: true\n\t})\n\t.addSlider({\n\t\tname: 'smoothing',\n\t\tlabel: 'ui_editor_properties_audio_response',\n\t\tvalue: 15,\n\t\tmin: 0,\n\t\tmax: 25,\n\t\tinteger: false\n\t})\n\t.addSlider({\n\t\tname: 'minvalue',\n\t\tlabel: 'ui_editor_properties_min',\n\t\tvalue: 0.8,\n\t\tmin: 0,\n\t\tmax: 3,\n\t\tinteger: false\n\t})\n\t.addSlider({\n\t\tname: 'maxvalue',\n\t\tlabel: 'ui_editor_properties_max',\n\t\tvalue: 1.2,\n\t\tmin: 0,\n\t\tmax: 3,\n\t\tinteger: false\n\t})\n\t.finish();\n\n/**\n * This creates a permanent link to the audio response data.\n */\nconst audioBuffer = engine.registerAudioBuffers(engine.AUDIO_RESOLUTION_16);\nlet smoothValue = 0;\nlet initialValue;\n\n/**\n * Calculate new audio-scaled value\n */\nexport function update() {\n\tconst valueDelta = scriptProperties.maxvalue - scriptProperties.minvalue;\n\tconst audioDelta = audioBuffer.average[scriptProperties.frequency] - smoothValue;\n\t\n\tsmoothValue += audioDelta * Math.min(1.0, engine.frametime * scriptProperties.smoothing);\n\tsmoothValue = Math.min(1.0, smoothValue);\n\n\treturn initialValue * (smoothValue * valueDelta + scriptProperties.minvalue);\n}\n\nexport function init(value) {\n\tinitialValue = (typeof value === 'number') ? value : value.x;\n}\n",
+				"scriptproperties" : 
+				{
+					"frequency" : 0,
+					"maxvalue" : 1.73,
+					"minvalue" : 1.0700001,
+					"smoothing" : 15
+				},
+				"value" : 30.0
+			},
+			"scale" : "0.83568 0.77848 1.00000",
+			"size" : "311.00000 144.00000",
+			"text" : 
+			{
+				"script" : "'use strict';\n// Please note: Do not remove this line or asset references may break.\nexport let __workshopId = '3374339759';\n\nexport var scriptProperties = createScriptProperties()\n\t// Whether you want a 24h or 12h style format\n\t.addCheckbox({\n\t\tname: 'use24hFormat',\n\t\tlabel: 'ui_editor_properties_use_24h_format',\n\t\tvalue: true\n\t})\n\t// Whether you want to see the seconds or not\n\t.addCheckbox({\n\t\tname: 'showSeconds',\n\t\tlabel: 'ui_editor_properties_show_seconds',\n\t\tvalue: false\n\t})\n\t// This will be used to separate each element\n\t.addText({\n\t\tname: 'delimiter',\n\t\tlabel: 'ui_editor_properties_delimiter',\n\t\tvalue: ':'\n\t})\n\t.finish();\n\n/**\n * @param {String} value (for property 'text')\n */\nexport function update(value) {\n\tlet time = new Date();\n\tvar hours = time.getHours();\n\tif (!scriptProperties.use24hFormat) {\n\t\thours %= 12;\n\t\tif (hours == 0) {\n\t\t\thours = 12;\n\t\t}\n\t}\n\thours = (\"00\" + hours).slice(-2);\n\tlet minutes = (\"00\" + time.getMinutes()).slice(-2);\n\tvalue = hours + scriptProperties.delimiter + minutes;\n\tif (scriptProperties.showSeconds) {\n\t\tlet seconds = (\"00\" + time.getSeconds()).slice(-2);\n\t\tvalue += scriptProperties.delimiter + seconds;\n\t}\n\treturn value;\n}\n",
+				"scriptproperties" : 
+				{
+					"delimiter" : ":",
+					"showSeconds" : false,
+					"use24hFormat" : false
+				},
+				"value" : "12:34"
+			},
+			"verticalalign" : "top",
+			"visible" : 
+			{
+				"script" : "'use strict';\n\n// Created by Rusty\n\nexport var scriptProperties = createScriptProperties()\n    .addCheckbox({\n        name: 'isMovable',\n        label: 'Is movable',\n        value: false\n    })\n    .finish();\n\nconst storageName = \"storedPosOldSquareMIC\";\nlet isDragging = false;\nlet dragOffset;\n\nexport function cursorDown(event) {\n    isDragging = true;\n    dragOffset = thisLayer.origin.subtract(event.worldPosition);\n}\n\nexport function cursorUp(event) {\n    isDragging = false;\n    localStorage.set(storageName, thisLayer.origin);\n}\n\nexport function cursorMove(event) {\n    if (isDragging && scriptProperties.isMovable) {\n        thisLayer.origin = event.worldPosition.add(dragOffset);\n    }\n}\n\nexport function init() {\n    return localStorage.get(storageName) || thisLayer.origin;\n} \n",
+				"scriptproperties" : 
+				{
+					"isMovable" : true
+				},
+				"user" : "time",
+				"value" : true
+			}
+		},
+		{
+			"castshadow" : false,
+			"effects" : 
+			[
+				{
+					"file" : "effects/vhs/effect.json",
+					"id" : 929,
+					"name" : "",
+					"passes" : 
+					[
+						{
+							"constantshadervalues" : 
+							{
+								"artifacts" : 0.5,
+								"chromatic" : 0.22,
+								"distortionspeed" : 0.11,
+								"distortionstrength" : 0.52999997,
+								"distortionwidth" : 0.63999999,
+								"scale" : 0.19,
+								"strength" : 0.30000001,
+								"tracking" : 0.27000001
+							},
+							"id" : 930
+						}
+					],
+					"visible" : true
+				}
+			],
+			"id" : 916,
+			"image" : "models/util/fullscreenlayer.json",
+			"name" : "Post-processing Layer",
+			"parallaxDepth" : "0.00000 0.00000"
+		},
+		{
+			"id" : 105,
+			"maxtime" : 5.0,
+			"mintime" : 1.0,
+			"muteineditor" : true,
+			"name" : "03. NOW'S YOUR CHANCE TO BE A (Remix).wav",
+			"playbackmode" : "loop",
+			"sound" : [ "sounds/03. NOW'S YOUR CHANCE TO BE A (Remix).wav" ],
+			"startsilent" : false,
+			"volume" : 0.23999999
+		}
+	],
+	"version" : 5
+}

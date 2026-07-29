@@ -3,21 +3,13 @@
 
   const REPOSITORY = 'Desss1225/1225';
   const COMMIT_API = `https://api.github.com/repos/${REPOSITORY}/commits/main`;
-  const useLocalFeedbackApi = new URLSearchParams(location.search).get('feedback-api') === 'local';
-  const FEEDBACK_API = useLocalFeedbackApi
-    ? 'http://127.0.0.1:10000'
-    : 'https://api-for-dess1225.onrender.com';
+  const FEEDBACK_API = 'https://api-for-dess1225.onrender.com';
   const COMMIT_KEY = 'dess1225:site-commit';
   const COMMIT_SHORT_KEY = 'dess1225:site-commit-short';
   const COMMIT_CHECKED_KEY = 'dess1225:site-commit-checked-at';
   const RELOAD_KEY = 'dess1225:site-update-reload';
   const MIN_COMMIT_AGE_MS = 120000;
   const MAX_MESSAGE_LENGTH = 500;
-
-  const PATCH_NOTES = [
-    'К каждой главе добавлена уникальная обработка диалоговых строк. По этой причине функция «Показать диалог» теперь, можно сказать, официально доработана.',
-    'Обратная связь добавлена. Отправляйте сюда свои ошибки, пожелания и то, что хотите увидеть или прочитать от Dess1225.'
-  ];
 
   const storage = {
     get(key) {
@@ -78,10 +70,7 @@
       .dess-ui-hidden{display:none!important}
       .dess-feedback-fab{position:fixed;right:16px;bottom:16px;z-index:8000;min-height:42px;padding:9px 14px;border:3px solid #fff;background:#000;color:#fff;box-shadow:4px 4px 0 #000;font:14px/1.25 'DTMBold','UTBold','DessMain',monospace;letter-spacing:.04em;cursor:pointer}
       .dess-feedback-fab:hover,.dess-feedback-fab:focus{outline:none;border-color:#f9ff10;color:#f9ff10}
-      .dess-update-toast{position:fixed;top:18px;right:18px;z-index:9000;width:min(520px,calc(100vw - 36px));max-height:calc(100vh - 36px);overflow:auto;padding:20px 22px 18px;border:4px solid #f9ff10;background:#050609;color:#fff;box-shadow:0 0 0 3px #000,0 12px 36px rgba(0,0,0,.72);font:15px/1.5 'DTMMono','UTMono','DessMain',monospace}
-      .dess-update-toast h2,.dess-feedback-dialog h2{margin:0 42px 12px 0;color:#f9ff10;font:20px/1.25 'DTMBold','UTBold','DessMain',monospace;text-transform:uppercase}
-      .dess-update-toast ul{margin:0 0 16px;padding-left:22px}.dess-update-toast li+li{margin-top:10px}
-      .dess-update-sha{margin:0 0 14px;color:#7f8ca3;font-size:12px}
+      .dess-feedback-dialog h2{margin:0 42px 12px 0;color:#f9ff10;font:20px/1.25 'DTMBold','UTBold','DessMain',monospace;text-transform:uppercase}
       .dess-ui-button{min-height:40px;padding:8px 13px;border:2px solid #58e8ff;background:#000;color:#58e8ff;font:14px/1.2 'DTMBold','UTBold','DessMain',monospace;cursor:pointer}
       .dess-ui-button:hover,.dess-ui-button:focus{outline:none;background:#58e8ff;color:#000}
       .dess-ui-close{position:absolute;top:10px;right:10px;width:34px;height:34px;padding:0;border:2px solid #697184;background:#000;color:#fff;font-size:0;line-height:0;cursor:pointer}
@@ -98,7 +87,7 @@
       .dess-feedback-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:16px}
       .dess-feedback-status{min-height:22px;margin-top:12px;color:#f9ff10}.dess-feedback-status.is-error{color:#ff6577}.dess-feedback-status.is-success{color:#68ff9a}
       .dess-feedback-submit[disabled]{cursor:wait;opacity:.55}
-      @media(max-width:600px){.dess-update-toast{top:10px;right:10px;width:calc(100vw - 20px);max-height:calc(100vh - 20px);padding:18px 16px}.dess-feedback-fab{right:10px;bottom:10px;max-width:calc(100vw - 20px)}.dess-feedback-dialog{padding:20px 15px}.dess-feedback-actions{align-items:stretch;flex-direction:column}.dess-feedback-actions .dess-ui-button{width:100%}}
+      @media(max-width:600px){.dess-feedback-fab{right:10px;bottom:10px;max-width:calc(100vw - 20px)}.dess-feedback-dialog{padding:20px 15px}.dess-feedback-actions{align-items:stretch;flex-direction:column}.dess-feedback-actions .dess-ui-button{width:100%}}
     `;
     document.head.appendChild(style);
   };
@@ -195,7 +184,12 @@
     button.type = 'button';
     button.textContent = 'ОБРАТНАЯ СВЯЗЬ';
     button.addEventListener('click', () => openFeedback(button));
-    document.body.appendChild(button);
+    const biteControls = document.querySelector('.bite-audio');
+    if (biteControls) {
+      biteControls.appendChild(button);
+    } else {
+      document.body.appendChild(button);
+    }
 
     feedbackOverlay = document.createElement('div');
     feedbackOverlay.className = 'dess-feedback-overlay dess-ui-hidden';
@@ -234,27 +228,6 @@
     });
   };
 
-  const showUpdateNotice = sha => {
-    if (document.querySelector('.dess-update-toast')) return;
-    addStyles();
-    const toast = document.createElement('aside');
-    toast.className = 'dess-update-toast';
-    toast.setAttribute('role', 'dialog');
-    toast.setAttribute('aria-labelledby', 'dess-update-title');
-    toast.innerHTML = `
-      <button class="dess-ui-close" type="button" aria-label="Закрыть"></button>
-      <h2 id="dess-update-title">Обновление источника</h2>
-      <p class="dess-update-sha">Версия сайта: ${sha.slice(0, 7)}</p>
-      <ul>${PATCH_NOTES.map(note => `<li>${note}</li>`).join('')}</ul>
-      <button class="dess-ui-button dess-update-feedback" type="button">ОБРАТНАЯ СВЯЗЬ</button>
-    `;
-    toast.querySelector('.dess-ui-close').addEventListener('click', () => toast.remove());
-    toast.querySelector('.dess-update-feedback').addEventListener('click', event => {
-      openFeedback(event.currentTarget);
-    });
-    document.body.appendChild(toast);
-  };
-
   const refreshForCommit = sha => {
     session.set(RELOAD_KEY, sha);
     const nextUrl = new URL(location.href);
@@ -283,7 +256,6 @@
         saveCommit(sha);
         if (reloadSha === sha) {
           session.remove(RELOAD_KEY);
-          ready(() => showUpdateNotice(sha));
         }
         return;
       }
@@ -295,7 +267,6 @@
       if (reloadSha === sha) {
         saveCommit(sha);
         session.remove(RELOAD_KEY);
-        ready(() => showUpdateNotice(sha));
         return;
       }
       refreshForCommit(sha);
@@ -304,10 +275,6 @@
 
   ready(() => {
     createFeedbackUi();
-    const preview = new URLSearchParams(location.search).get('site-update-preview');
-    if (preview === '1') {
-      showUpdateNotice(storage.get(COMMIT_KEY) || '18612792c37a608d3b558d9c463d0c4bae4d8910');
-    }
   });
   checkCommit();
 })();

@@ -1,0 +1,28 @@
+{
+	"contentrating" : "Everyone",
+	"description" : "For the Spamton fans out there, or just deltarune fans in general. \nCustom made ads created by me. \nArt created by @IsadoraOberg and hilippa-arts.tumblr.com\nSong: NOWS YOUR CHANCE TO BE A (Remix) by Kibo \n\nMade for dual monitors. \n\nThere's also a couple of little easter eggs.\nDon't like how the ads are positioned? Click and drag them to move them around.",
+	"file" : "scene.json",
+	"general" : 
+	{
+		"properties" : 
+		{
+			"schemecolor" : 
+			{
+				"order" : 0,
+				"text" : "ui_browse_properties_scheme_color",
+				"type" : "color",
+				"value" : "0 0 0"
+			}
+		},
+		"supportsaudioprocessing" : true
+	},
+	"ratingsex" : "none",
+	"ratingviolence" : "none",
+	"tags" : [ "Game" ],
+	"title" : "Deltarune [[BIG SHOT PC]] Spamton",
+	"type" : "scene",
+	"version" : 4,
+	"visibility" : "public",
+	"workshopid" : "3496824230",
+	"workshopurl" : "steam://url/CommunityFilePage/3496824230"
+}

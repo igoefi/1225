@@ -1,10 +1,12 @@
 (function () {
   var de = document.documentElement;
   var FADE = 450;
+  var strictPreload = de.classList.contains('pt-strict');
   var GIF_HISTORY_KEY = 'pt-gif-history-v1';
   var GIF_HISTORY_SIZE = 5;
   var CHAPTER_TRANSITION_KEY = 'dess1225:chapter-transition';
   var skipEntryGif = takeChapterTransition();
+  if (strictPreload) skipEntryGif = false;
   var BLOCKED_GIFS = {
     '04-spamton-1-n-5D5Qn7h03FrD2KiY.gif': true,
     '04-spamton-1-n-5D5Qn7h03FrD2KiY-8eee18.gif': true,
@@ -134,9 +136,9 @@
       var done = false;
       var go = function () { if (!done) { done = true; hide(); } };
       p.then(go);
-      setTimeout(go, 6000);
+      if (!strictPreload) setTimeout(go, 6000);
     } else {
-      setTimeout(hide, 1000);
+      if (!strictPreload) setTimeout(hide, 1000);
     }
   }
 

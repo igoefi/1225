@@ -16,6 +16,15 @@
     { maxRoll: 989, file: "cat-006.gif", points: 1000 },
     { maxRoll: 999, file: "cat-007.gif", points: 3000 },
   ];
+  window.__ARTICLE_PRELOAD_URLS = [
+    ...(window.__ARTICLE_PRELOAD_URLS || []),
+    ...cats.map((cat) => `${assetRoot}${cat.file}`),
+    `${assetRoot}cat-009.gif`,
+    "../assets/audio/the-bite-of-1997/sprinkle.mp3",
+    "../assets/audio/the-bite-of-1997/bagel_ralsei.mp3",
+    "../assets/audio/the-bite-of-1997/bagel_susie.mp3",
+    "../assets/audio/the-bite-of-1997/face.mp3",
+  ];
   const sprinkle = new Audio("../assets/audio/the-bite-of-1997/sprinkle.mp3");
   const ralsei = new Audio("../assets/audio/the-bite-of-1997/bagel_ralsei.mp3");
   const susie = new Audio("../assets/audio/the-bite-of-1997/bagel_susie.mp3");

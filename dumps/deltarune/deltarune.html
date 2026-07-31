@@ -6,7 +6,7 @@
   <link rel="apple-touch-icon" href="../../save-editor/game-sprites/spr_heart_0.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
-  <title>Дамп текста — DELTARUNE</title>
+  <title>Дамп UTDR — DELTARUNE</title>
   <meta name="description" content="">
   <link rel="preload" href="../../save-editor/fonts/8bitoperator_jve_v2_01.ttf" as="font" type="font/ttf" crossorigin>
   <style>
@@ -517,13 +517,15 @@
     .game-link.combined{gap:7px;color:#fff;border-color:transparent;border-image:linear-gradient(90deg,#58dbe7,#ff626a) 1;background:linear-gradient(90deg,rgba(20,85,91,.3),rgba(82,18,23,.32));box-shadow:none}
     .game-link.combined::before{content:"";width:14px;height:13px;flex:0 0 auto;background:linear-gradient(90deg,#58dbe7 0 50%,#ff626a 50% 100%);-webkit-mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat;mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat}
     .game-link.voices{color:#ffe14d;border-color:#665f35;background:rgba(18,17,5,.72);box-shadow:none}
+    .game-link.sprites{color:#6dff78;border-color:#3f6644;background:rgba(5,24,8,.72);box-shadow:none;text-shadow:0 0 8px rgba(109,255,120,.52)}
     .game-link:hover{opacity:.82;filter:none;border-color:currentColor;box-shadow:none}
-    .game-link.deltarune:hover{color:#fff}.game-link.undertale:hover{color:#ff5b6d}.game-link.combined:hover{color:#fff}.game-link.voices:hover{color:#ffe14d}
+    .game-link.deltarune:hover{color:#fff}.game-link.undertale:hover{color:#ff5b6d}.game-link.combined:hover{color:#fff}.game-link.voices:hover{color:#ffe14d}.game-link.sprites:hover{color:#6dff78}
     .game-link.current{opacity:1;filter:none;border-color:currentColor}
     .game-link.deltarune.current{color:#fff;background:#17171d;box-shadow:0 0 16px rgba(255,255,255,.42)}
     .game-link.undertale.current{color:#ff5b6d;background:#260606;box-shadow:0 0 16px rgba(255,66,91,.4)}
     .game-link.combined.current{color:#fff;background:linear-gradient(90deg,rgba(20,85,91,.48),rgba(82,18,23,.5));box-shadow:-4px 0 12px rgba(88,219,231,.24),4px 0 12px rgba(255,98,106,.26)}
     .game-link.voices.current{color:#ffe14d;background:#2d2a02;box-shadow:0 0 16px rgba(255,225,77,.4)}
+    .game-link.sprites.current{color:#6dff78;background:#0b4215;box-shadow:0 0 16px rgba(109,255,120,.4)}
 </style>
 <link rel="stylesheet" href="../../assets/css/dump-switch.css?v=20260715-2">
 <script>(function(d){var de=d.documentElement;de.classList.add('pt-anim');function h(){de.classList.add('pt-loaded');}if(d.readyState==='complete')setTimeout(h,1000);else addEventListener('load',function(){setTimeout(h,1000);});setTimeout(h,6000);})(document);</script>
@@ -537,7 +539,7 @@
 <nav class="dess-section-nav dess-section-nav--deltarune" aria-label="Разделы">
   <div class="dess-section-nav__inner">
     <a class="dess-section-nav__home" href="../../home.html">Главная</a>
-    <a href="deltarune.html" aria-current="page">Дамп текста</a>
+    <a href="deltarune.html" aria-current="page">Дамп UTDR</a>
     <a href="../../save-editor/editor.html">Редактор сохранений</a>
     <a href="../../notes.html">Заметки</a>
     <a href="../../about.html">О проекте</a>
@@ -550,7 +552,7 @@
   <div class="dr-box hero">
     <span class="soul" aria-hidden="true"></span>
     <div>
-      <h1>ДАМП ТЕКСТА</h1>
+      <h1>Дамп UTDR</h1>
       <div class="sub">DELTARUNE · <b id="heroChapter">ГЛАВА 1</b></div>
     </div>
   </div>
@@ -563,6 +565,7 @@
       <a class="game-link undertale" href="../undertale/undertale.html">UNDERTALE</a>
       <a class="game-link combined" href="../combined/combined.html">DELTARUNE X UNDERTALE</a>
       <a class="game-link voices" href="../voices/voices.html">ОЗВУЧКИ</a>
+      <a class="game-link sprites" href="../sprites/sprites.html">СПРАЙТЫ</a>
     </div>
   </div>
 

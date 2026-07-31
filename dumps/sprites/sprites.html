@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#18151f">
+  <script>
+    try {
+      if (localStorage.getItem('sprite-compare-wallpaper-dim-v1') === '1') {
+        document.documentElement.classList.add('wallpaper-dim');
+      }
+    } catch (_) {}
+  </script>
+  <title>Сравнение спрайтов — DELTARUNE</title>
+  <meta name="description" content="">
+  <link rel="preload" href="../../save-editor/fonts/8bitoperator_jve_v2_01.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/section-nav.css?v=20260728-notes12">
+  <link rel="stylesheet" href="styles.css?v=20260731-centered-crosses">
+  <script>
+    (function (document) {
+      var root = document.documentElement;
+      root.classList.add('pt-anim');
+      function reveal() {
+        root.classList.add('pt-loaded');
+      }
+      if (document.readyState === 'complete') setTimeout(reveal, 1000);
+      else addEventListener('load', function () { setTimeout(reveal, 1000); });
+      setTimeout(reveal, 6000);
+    })(document);
+  </script>
+  <style id="pt-style">
+    html.pt-anim::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 2147483600;
+      background: #061f19;
+      opacity: 1;
+      transition: opacity .45s ease;
+    }
+
+    html.pt-anim.pt-loaded::before {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #pt-gif {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      z-index: 2147483601;
+      width: 135px;
+      height: 135px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      pointer-events: none;
+      opacity: 1;
+      transform: translate(-50%, -50%);
+      transition: opacity .45s ease;
+    }
+
+    html.pt-anim.pt-loaded #pt-gif {
+      opacity: 0;
+    }
+
+    html.pt-anim.pt-gone::before,
+    html.pt-anim.pt-gone #pt-gif {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.pt-anim::before,
+      #pt-gif {
+        transition: opacity .12s linear;
+      }
+    }
+  </style>
+  <script src="../../assets/js/page-loader-gifs.js?v=20260717-5"></script>
+  <script src="../../assets/js/page-transition.js?v=20260717-5" defer></script>
+</head>
+<body>
+  <nav class="dess-section-nav dess-section-nav--deltarune" aria-label="Разделы">
+    <div class="dess-section-nav__inner">
+      <a class="dess-section-nav__home" href="../../home.html">Главная</a>
+      <a href="../deltarune/deltarune.html" aria-current="page">Дамп UTDR</a>
+      <a href="../../save-editor/editor.html">Редактор сохранений</a>
+      <a href="../../notes.html">Заметки</a>
+      <a href="../../about.html">О проекте</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="box hero">
+      <span class="soul" aria-hidden="true"></span>
+      <div class="hero-copy">
+        <h1>ДАМП СПРАЙТОВ</h1>
+        <div class="sub">DELTARUNE · <b id="heroChapter">ГЛАВА 5</b></div>
+      </div>
+      <button class="wallpaper-toggle" id="wallpaperToggle" type="button" aria-pressed="false">Затемнить обои</button>
+    </section>
+
+    <section class="box">
+      <div class="panel-title">Игра</div>
+      <div class="game-switch">
+        <span class="label">Выберите дамп:</span>
+        <a class="game-link deltarune" href="../deltarune/deltarune.html">DELTARUNE</a>
+        <a class="game-link undertale" href="../undertale/undertale.html">UNDERTALE</a>
+        <a class="game-link combined" href="../combined/combined.html">DELTARUNE X UNDERTALE</a>
+        <a class="game-link voices" href="../voices/voices.html">ОЗВУЧКИ</a>
+        <a class="game-link sprites current" href="sprites.html" aria-current="page">СПРАЙТЫ</a>
+      </div>
+    </section>
+
+    <section class="box chapter-box">
+      <div class="panel-title">Глава</div>
+      <div class="chapter-pick">
+        <label for="spriteChapter">Выберите дамп главы:</label>
+        <select id="spriteChapter" aria-label="Глава DELTARUNE">
+          <option value="1">Глава 1</option>
+          <option value="2">Глава 2</option>
+          <option value="3">Глава 3</option>
+          <option value="4">Глава 4</option>
+          <option value="5" selected>Глава 5</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="box workspace-controls">
+      <div class="panel-title">Поиск</div>
+      <div class="control-row">
+        <label class="search-field">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="query" type="search" placeholder="Имя спрайта…" autocomplete="off" spellcheck="false">
+          <button class="clear" id="clearQuery" type="button" title="Очистить поиск" aria-label="Очистить поиск">×</button>
+        </label>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Показать</span>
+        <div class="filter-segments" id="coverageFilters" role="group" aria-label="Показать столбцы команд"></div>
+        <button class="reset-filters" id="resetFilters" type="button">Сбросить</button>
+      </div>
+    </section>
+
+    <section class="coverage-strip" id="teamCoverage" aria-label="Покрытие команд"></section>
+
+    <section class="table-status" aria-live="polite">
+      <span id="count">Загрузка…</span>
+      <span class="table-status-note" id="activeFilter"></span>
+    </section>
+
+    <section class="table-shell" aria-label="Таблица сравнения спрайтов">
+      <div class="table-scroll">
+        <table id="spriteTable">
+          <caption>Сравнение спрайтов русских переводов DELTARUNE</caption>
+          <thead>
+            <tr id="headerRow">
+              <th class="object-heading" scope="col">ID имя</th>
+            </tr>
+          </thead>
+          <tbody id="rows">
+            <tr><td class="empty">Загрузка списка…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="preview-dialog" id="previewDialog" aria-labelledby="previewName">
+    <div class="preview-head">
+      <div>
+        <span class="preview-kicker">Сравнение ресурса</span>
+        <code id="previewName"></code>
+      </div>
+      <button class="dialog-close" id="dialogClose" type="button" title="Закрыть" aria-label="Закрыть">×</button>
+    </div>
+    <div class="preview-grid" id="previewGrid"></div>
+    <div class="dialog-meta" id="previewSummary"></div>
+  </dialog>
+
+  <script src="tracks-ch1.js?v=20260731-sheet-1"></script>
+  <script src="tracks-ch2.js?v=20260731-sheet-1"></script>
+  <script src="tracks-ch3.js?v=20260731-sheet-1"></script>
+  <script src="tracks-ch4.js?v=20260731-sheet-1"></script>
+  <script src="tracks-ch5.js?v=20260731-sheet-1"></script>
+  <script src="app.js?v=20260731-wheel-only"></script>
+</body>
+</html>

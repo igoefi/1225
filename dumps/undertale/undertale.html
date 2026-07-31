@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#06142b">
   <script>try{if(localStorage.getItem('undertale-dump-wallpaper-dim-v1')==='1')document.documentElement.classList.add('wallpaper-dim')}catch(_){}</script>
-  <title>Дамп текста — UNDERTALE</title>
+  <title>Дамп UTDR — UNDERTALE</title>
   <meta name="description" content="">
   <link rel="preload" href="../../save-editor/fonts/8bitoperator_jve_v2_01.ttf" as="font" type="font/ttf" crossorigin>
   <style>
@@ -397,13 +397,15 @@
     .game-link.combined{gap:7px;color:#fff;border-color:transparent;border-image:linear-gradient(90deg,#58dbe7,#ff626a) 1;background:linear-gradient(90deg,rgba(20,85,91,.3),rgba(82,18,23,.32));box-shadow:none}
     .game-link.combined::before{content:"";width:14px;height:13px;flex:0 0 auto;background:linear-gradient(90deg,#58dbe7 0 50%,#ff626a 50% 100%);-webkit-mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat;mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat}
     .game-link.voices{color:#ffe14d;border-color:#665f35;background:rgba(19,18,5,.72);box-shadow:none}
+    .game-link.sprites{color:#6dff78;border-color:#3f6644;background:rgba(5,24,8,.72);box-shadow:none;text-shadow:0 0 8px rgba(109,255,120,.52)}
     .game-link:hover{opacity:.82;filter:none;border-color:currentColor;box-shadow:none}
-    .game-link.deltarune:hover{color:#fff}.game-link.undertale:hover{color:#ff5b6d}.game-link.combined:hover{color:#fff}.game-link.voices:hover{color:#ffe14d}
+    .game-link.deltarune:hover{color:#fff}.game-link.undertale:hover{color:#ff5b6d}.game-link.combined:hover{color:#fff}.game-link.voices:hover{color:#ffe14d}.game-link.sprites:hover{color:#6dff78}
     .game-link.current{opacity:1;filter:none;border-color:currentColor}
     .game-link.deltarune.current{color:#fff;background:rgba(20,25,39,.96);box-shadow:0 0 16px rgba(255,255,255,.42)}
     .game-link.undertale.current{color:#ff5b6d;background:linear-gradient(100deg,rgba(49,8,19,.96),rgba(84,12,42,.78));box-shadow:0 0 17px rgba(255,66,91,.4)}
     .game-link.combined.current{color:#fff;background:linear-gradient(90deg,rgba(20,85,91,.48),rgba(82,18,23,.5));box-shadow:-4px 0 12px rgba(88,219,231,.24),4px 0 12px rgba(255,98,106,.26)}
     .game-link.voices.current{color:#ffe14d;background:rgba(45,42,2,.96);box-shadow:0 0 17px rgba(255,225,77,.4)}
+    .game-link.sprites.current{color:#6dff78;background:#0b4215;box-shadow:0 0 17px rgba(109,255,120,.4)}
     .row-id-wrap{position:relative;min-height:38px;display:flex;align-items:flex-start}.row-id-wrap .sid{display:block;width:100%;transition:opacity .12s}.row-object-btn{position:absolute;z-index:3;top:50%;left:4px;right:4px;display:flex;align-items:center;justify-content:center;min-height:36px;padding:6px 10px;border:2px solid #72efff;background:rgba(2,13,29,.98);color:#72efff;opacity:0;transform:translateY(-50%);font-family:'UTBold',monospace;font-size:13px;cursor:pointer;box-shadow:0 0 13px rgba(85,229,255,.2);transition:opacity .12s,background .12s,color .12s,box-shadow .12s}tbody tr:hover .row-id-wrap .sid,tbody tr:focus-within .row-id-wrap .sid{opacity:.1}tbody tr:hover .row-object-btn,tbody tr:focus-within .row-object-btn{opacity:1}.row-object-btn:hover,.row-object-btn:focus{outline:none;background:#72efff;color:#03101c;box-shadow:0 0 16px rgba(85,229,255,.48)}
     @media (max-width:720px){.row-id-wrap{display:block}.row-id-wrap .sid,tbody tr:hover .row-id-wrap .sid,tbody tr:focus-within .row-id-wrap .sid{opacity:1}.row-object-btn{position:static;width:100%;margin-top:8px;opacity:1;visibility:visible;pointer-events:auto;transform:none}}
   </style>
@@ -419,7 +421,7 @@
 <nav class="dess-section-nav dess-section-nav--undertale" aria-label="Разделы">
   <div class="dess-section-nav__inner">
     <a class="dess-section-nav__home" href="../../home.html">Главная</a>
-    <a href="../deltarune/deltarune.html" aria-current="page">Дамп текста</a>
+    <a href="../deltarune/deltarune.html" aria-current="page">Дамп UTDR</a>
     <a href="../../save-editor/editor.html">Редактор сохранений</a>
     <a href="../../notes.html">Заметки</a>
     <a href="../../about.html">О проекте</a>
@@ -429,7 +431,7 @@
 <main class="wrap">
   <section class="ut-box hero">
     <span class="soul" aria-hidden="true"></span>
-    <div><h1>ДАМП ТЕКСТА</h1><div class="sub">UNDERTALE</div></div>
+    <div><h1>Дамп UTDR</h1><div class="sub">UNDERTALE</div></div>
     <button class="wallpaper-toggle" id="wallpaperToggle" type="button" aria-pressed="false">Затемнить обои</button>
   </section>
 
@@ -441,6 +443,7 @@
       <a class="game-link undertale current" href="undertale.html" aria-current="page">UNDERTALE</a>
       <a class="game-link combined" href="../combined/combined.html">DELTARUNE X UNDERTALE</a>
       <a class="game-link voices" href="../voices/voices.html">ОЗВУЧКИ</a>
+      <a class="game-link sprites" href="../sprites/sprites.html">СПРАЙТЫ</a>
     </div>
   </section>
 

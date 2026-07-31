@@ -66,13 +66,15 @@
     .game-link.combined{gap:7px;color:#fff;border-color:transparent;border-image:linear-gradient(90deg,#58dbe7,#ff626a) 1;background:linear-gradient(90deg,rgba(20,85,91,.3),rgba(82,18,23,.32));box-shadow:none}
     .game-link.combined::before{content:"";width:14px;height:13px;flex:0 0 auto;background:linear-gradient(90deg,#58dbe7 0 50%,#ff626a 50% 100%);-webkit-mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat;mask:url('../../save-editor/game-sprites/spr_heart_0.png') center/contain no-repeat}
     .game-link.voices{color:#ffe14d;border-color:#756b3b;background:rgba(26,23,5,.66);box-shadow:none}
+    .game-link.sprites{color:#6dff78;border-color:#3f6644;background:rgba(5,24,8,.72);box-shadow:none;text-shadow:0 0 8px rgba(109,255,120,.52)}
     .game-link:hover{opacity:.82;filter:none;border-color:currentColor;box-shadow:none}
-    .game-link.deltarune:hover{color:#fff}.game-link.undertale:hover{color:#ff8ba7}.game-link.combined:hover{color:#fff}.game-link.voices:hover{color:#ffe14d}
+    .game-link.deltarune:hover{color:#fff}.game-link.undertale:hover{color:#ff8ba7}.game-link.combined:hover{color:#fff}.game-link.voices:hover{color:#ffe14d}.game-link.sprites:hover{color:#6dff78}
     .game-link.current{opacity:1;filter:none;border-color:currentColor}
     .game-link.deltarune.current{color:#fff;background:#25142f;box-shadow:0 0 16px rgba(255,255,255,.42)}
     .game-link.undertale.current{color:#ff8ba7;background:#321020;box-shadow:0 0 16px rgba(255,139,167,.4)}
     .game-link.combined.current{color:#fff;background:linear-gradient(90deg,rgba(20,85,91,.48),rgba(82,18,23,.5));box-shadow:-4px 0 12px rgba(88,219,231,.24),4px 0 12px rgba(255,98,106,.26)}
     .game-link.voices.current{color:#ffe14d;border-color:#ffe14d;background:#2d2a02;box-shadow:0 0 17px rgba(255,225,77,.42)}
+    .game-link.sprites.current{color:#6dff78;border-color:#6dff78;background:#0b4215;box-shadow:0 0 17px rgba(109,255,120,.42)}
     .chapter-pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.chapter-pick label{font-size:17px;color:var(--dim)}.chapter-pick select{min-width:230px;height:46px;padding:0 14px;border:3px solid #8c6a9b;outline:none;background:#100718;color:#fff;font-family:DTMBold,monospace;font-size:18px;cursor:pointer}.chapter-pick select:hover,.chapter-pick select:focus{border-color:#ffe14d;box-shadow:0 0 12px rgba(255,225,77,.22)}
   </style>
 <link rel="stylesheet" href="../../assets/css/dump-switch.css?v=20260715-2">
@@ -87,7 +89,7 @@
 <nav class="dess-section-nav dess-section-nav--voice" aria-label="Разделы">
   <div class="dess-section-nav__inner">
     <a class="dess-section-nav__home" href="../../home.html">Главная</a>
-    <a href="../deltarune/deltarune.html" aria-current="page">Дамп текста</a>
+    <a href="../deltarune/deltarune.html" aria-current="page">Дамп UTDR</a>
     <a href="../../save-editor/editor.html">Редактор сохранений</a>
     <a href="../../notes.html">Заметки</a>
     <a href="../../about.html">О проекте</a>
@@ -95,7 +97,7 @@
 </nav>
   <main class="wrap">
     <section class="box hero"><span class="soul" aria-hidden="true"></span><div><h1>ДАМП ОЗВУЧЕК</h1><div class="sub">DELTARUNE · <b id="heroChapter">ГЛАВА 5</b></div></div><button class="wallpaper-toggle" id="wallpaperToggle" type="button" aria-pressed="false">Затемнить обои</button></section>
-    <section class="box"><div class="panel-title">Дамп</div><div class="game-switch"><span class="label">Выберите дамп:</span><a class="game-link deltarune" href="../deltarune/deltarune.html">DELTARUNE</a><a class="game-link undertale" href="../undertale/undertale.html">UNDERTALE</a><a class="game-link combined" href="../combined/combined.html">DELTARUNE X UNDERTALE</a><a class="game-link voices current" href="voices.html" aria-current="page">ОЗВУЧКИ</a></div></section>
+    <section class="box"><div class="panel-title">Дамп</div><div class="game-switch"><span class="label">Выберите дамп:</span><a class="game-link deltarune" href="../deltarune/deltarune.html">DELTARUNE</a><a class="game-link undertale" href="../undertale/undertale.html">UNDERTALE</a><a class="game-link combined" href="../combined/combined.html">DELTARUNE X UNDERTALE</a><a class="game-link voices current" href="voices.html" aria-current="page">ОЗВУЧКИ</a><a class="game-link sprites" href="../sprites/sprites.html">СПРАЙТЫ</a></div></section>
     <section class="box chapter-box"><div class="panel-title">Глава</div><div class="chapter-pick"><label for="voiceChapter">Выберите дамп главы:</label><select id="voiceChapter" aria-label="Глава DELTARUNE"><option value="1">Глава 1</option><option value="2">Глава 2</option><option value="3">Глава 3</option><option value="4">Глава 4</option><option value="5" selected>Глава 5</option></select></div></section>
     <section class="box"><div class="panel-title">Поиск объекта</div><div class="search-row"><label class="search-field"><span aria-hidden="true"></span><input id="query" type="text" placeholder="Введите имя звукового объекта…" autocomplete="off" spellcheck="false"><button class="clear" id="clear" type="button" title="Очистить" aria-label="Очистить">×</button></label></div><div class="voice-filters"><button class="russian-filter" id="russianOnly" type="button" aria-pressed="false"><span class="russian-filter-icon" aria-hidden="true"></span>Показывать лишь с наличием русской озвучки</button></div><div class="speed-panel"><div class="speed-head"><span>Скорость воспроизведения</span><strong id="speedValue">1×</strong></div><div class="speed-body"><div class="speed-presets" id="speedPresets"><button class="speed-preset" type="button" data-speed="0.25">0,25×</button><button class="speed-preset" type="button" data-speed="0.35">0,35×</button><button class="speed-preset" type="button" data-speed="0.5">0,5×</button><button class="speed-preset" type="button" data-speed="0.75">0,75×</button><button class="speed-preset on" type="button" data-speed="1">1×</button></div><input class="speed-slider" id="speedSlider" type="range" min="0.1" max="2" step="0.01" value="1" aria-label="Скорость воспроизведения"><label class="speed-number-wrap"><input class="speed-number" id="speedNumber" type="text" inputmode="decimal" value="1" aria-label="Введите скорость"><span>×</span></label></div></div></section>
     <section class="box meta"><span id="count">Загрузка…</span></section>
@@ -105,7 +107,7 @@
   <script src="tracks-ch2.js?v=20260715-1"></script>
   <script src="tracks-ch3.js?v=20260715-teams2"></script>
   <script src="tracks-ch4.js?v=20260715-teams2"></script>
-  <script src="tracks-ch5.js?v=20260723-cozy-inn"></script>
+  <script src="tracks-ch5.js?v=20260730-lazy-desman"></script>
   <script src="app.js?v=20260723-source-availability"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
   const MASTER_VOLUME = 0.5;
   const CHAPTERS = [
     { number: 1, icon: 1, title: 'Редактор сохранений', route: 'save-editor/editor.html' },
-    { number: 2, icon: 2, title: 'Дамп текста', route: 'dumps/deltarune/deltarune.html' },
+    { number: 2, icon: 2, title: 'Дамп UTDR', route: 'dumps/deltarune/deltarune.html' },
     { number: 3, icon: 3, title: 'Заметки', route: 'notes.html' },
     { number: 4, icon: 5, title: 'О проекте', route: 'about.html' },
     { number: 5, icon: 0, title: '- -', locked: true },

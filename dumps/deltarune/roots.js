@@ -18,6 +18,22 @@
   var restoring = false, savedPage = 1, savedScroll = 0;
   var PATCH_DAYS = [
     {
+      id: '2026-07-31',
+      label: '31/07/2026',
+      chapters: {
+        5: [
+          'obj_dw_fcastle_pinkroom_slash_Create_0_gml_115_0',
+          'obj_dw_fcastle_pinkroom_slash_Create_0_gml_116_0',
+          'obj_dw_fcastle_pinkroom_slash_Create_0_gml_117_0',
+          'obj_dw_fcastle_pinkroom_slash_Create_0_gml_118_0',
+          'obj_dw_fcastle_pinkroom_slash_Create_0_gml_119_0',
+          'obj_dw_fcastle_pinkroom_slash_Create_0_gml_127_0',
+          'obj_dw_fcastle_pinkroom_slash_Create_0_gml_136_0',
+          'obj_dw_fcastle_pinkroom_slash_Create_0_gml_145_0'
+        ]
+      }
+    },
+    {
       id: '2026-07-22',
       label: '22/07/2026',
       chapters: {
@@ -278,6 +294,22 @@
     return out;
   }
 
+  function chapterHasPatchPhrases(chapter) {
+    for (var i = 0; i < PATCH_DAYS.length; i++) {
+      var keys = PATCH_DAYS[i].chapters && PATCH_DAYS[i].chapters[chapter];
+      if (keys && keys.length) return true;
+    }
+    return false;
+  }
+
+  function firstPatchDayFor(chapter) {
+    for (var i = 0; i < PATCH_DAYS.length; i++) {
+      var keys = PATCH_DAYS[i].chapters && PATCH_DAYS[i].chapters[chapter];
+      if (keys && keys.length) return PATCH_DAYS[i].id;
+    }
+    return '';
+  }
+
   function isNewPhraseKey(key) {
     if (!state.mode.newPhrases) return true;
     return !!patchKeysFor(curChapter, state.patchDay)[key];
@@ -458,6 +490,7 @@
 
   function bindChips(container, group) {
     container.addEventListener('change', function (e) {
+      if (e.target.disabled) return;
       var label = e.target.closest('label');
       if (!label) return;
       var on = e.target.checked;
@@ -526,9 +559,32 @@
   }
   function syncPatchDayUI() {
     if (!els.patchDay) return;
-    if (!state.patchDay && PATCH_DAYS[0]) state.patchDay = PATCH_DAYS[0].id;
+    var hasPhrases = chapterHasPatchPhrases(curChapter);
+    if (curChapter > 0 && !hasPhrases) state.mode.newPhrases = false;
+    if (hasPhrases && !Object.keys(patchKeysFor(curChapter, state.patchDay)).length) {
+      state.patchDay = firstPatchDayFor(curChapter);
+    } else if (!state.patchDay && PATCH_DAYS[0]) {
+      state.patchDay = PATCH_DAYS[0].id;
+    }
     if (els.patchDay.value !== state.patchDay) els.patchDay.value = state.patchDay;
-    els.patchDay.disabled = !state.mode.newPhrases;
+    els.patchDay.disabled = !hasPhrases || !state.mode.newPhrases;
+
+    if (els.patchModeChips) {
+      var label = els.patchModeChips.querySelector('label[data-mode="newPhrases"]');
+      if (label) {
+        var box = label.querySelector('input');
+        label.classList.toggle('is-disabled', !hasPhrases);
+        label.classList.toggle('on', hasPhrases && !!state.mode.newPhrases);
+        label.setAttribute('aria-disabled', hasPhrases ? 'false' : 'true');
+        label.title = hasPhrases
+          ? 'Показать только строки, добавленные в выбранный патч'
+          : 'В этой главе нет фраз, добавленных патчами';
+        if (box) {
+          box.disabled = !hasPhrases;
+          box.checked = hasPhrases && !!state.mode.newPhrases;
+        }
+      }
+    }
   }
 
   els.perPage.addEventListener('change', function () {
@@ -691,6 +747,7 @@
     n = Number(n);
     var seq = ++loadSeq;
     curChapter = n;
+    syncPatchDayUI();
     if (document.body) document.body.classList.toggle('dump-ch5', n === 5);
     setCurDlg(dlgCache[n] !== undefined ? dlgCache[n] : null);
     if (els.heroChapter) els.heroChapter.textContent = 'ГЛАВА ' + n;

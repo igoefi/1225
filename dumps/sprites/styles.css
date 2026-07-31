@@ -1294,32 +1294,127 @@ canvas.sprite-media.media-error {
 
   .table-scroll {
     max-height: none;
+    overflow: visible;
     overscroll-behavior: auto;
   }
 
   table {
-    min-width: 1080px;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    table-layout: auto;
   }
 
-  :root {
-    --object-column: 220px;
+  thead {
+    display: none;
   }
 
-  .object-heading,
+  tbody {
+    display: block;
+  }
+
+  tbody tr {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(var(--visible-team-count), minmax(min(82vw, 340px), 1fr));
+    grid-template-rows: auto auto;
+    overflow-x: auto;
+    border-bottom: 3px solid var(--line);
+    background: #061f19;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: 0;
+    scroll-snap-type: x mandatory;
+  }
+
+  tbody tr:last-child {
+    border-bottom: 0;
+  }
+
   .object-cell {
-    width: 220px;
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    width: calc(100vw - 24px);
+    max-width: 100%;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: start;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    background: #0c332a;
+    padding: 13px 14px;
   }
 
-  .team-header {
-    width: 286px;
+  tbody tr:hover > .object-cell {
+    background: #0c332a;
+  }
+
+  .sprite-id {
+    font-size: 14px;
+    line-height: 1.32;
+  }
+
+  .resource-flags {
+    margin-top: 8px;
+  }
+
+  .team-cell {
+    width: auto;
+    min-width: 0;
+    grid-row: 2;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+    background: #08271f;
+    padding: 11px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .team-cell::before {
+    content: attr(data-label);
+    display: block;
+    min-height: 28px;
+    margin-bottom: 8px;
+    color: var(--team-color);
+    font-family: DTMBold, monospace;
+    font-size: 16px;
+  }
+
+  tbody tr:hover > .team-cell {
+    background: #08271f;
+  }
+
+  #spriteTable[data-visible-teams="1"] tbody tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #spriteTable[data-visible-teams="1"] .object-cell {
+    width: 100%;
   }
 
   .sprite-open {
-    height: 178px;
+    height: clamp(210px, 64vw, 290px);
+  }
+
+  .sprite-spec {
+    min-height: 36px;
+    font-size: 12px;
+  }
+
+  .sprite-footer {
+    min-height: 46px;
   }
 
   .missing {
-    height: 254px;
+    height: 310px;
+  }
+
+  .empty {
+    position: sticky;
+    left: 0;
+    width: calc(100vw - 24px);
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 
   .preview-dialog {

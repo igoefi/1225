@@ -159,6 +159,16 @@
     .chk.on[data-mode="noUnused"] { color:var(--pink); border-color:var(--pink); background:#1c0c17; box-shadow:0 0 12px rgba(255,123,213,.3); }
     .chk.on[data-mode="noDup"]  { color:#ffe14d; border-color:#ffe14d; background:#1c1805; box-shadow:0 0 12px rgba(255,225,77,.3); }
     .chk.on[data-mode="newPhrases"] { color:#ff9a3c; border-color:#ff9a3c; background:#1c1206; box-shadow:0 0 12px rgba(255,154,60,.3); }
+    .chk.is-disabled,
+    .chk.is-disabled:hover {
+      color:#667085;
+      border-color:#343b4b;
+      background:#080a10;
+      box-shadow:none;
+      cursor:not-allowed;
+      opacity:.55;
+    }
+    .chk.is-disabled::before { opacity:.18; filter:none; }
 
     .patch-pick { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px; color:var(--dim); font-size:15px; text-transform:uppercase; letter-spacing:.06em; }
     .patch-pick select { background:#000; border:3px solid var(--line); color:#fff; height:42px; padding:0 10px; font-size:17px; cursor:pointer; min-width:180px; }
@@ -727,6 +737,6 @@
 <script src="../../save-editor/knight-flagnames.js"></script>
 <script src="../../save-editor/knight-flaginfo.js"></script>
 <script src="chapters/flaginfo-live.js"></script>
-  <script src="roots.js?v=20260727-dialog-scope-model2"></script>
+  <script src="roots.js?v=20260731-patch-availability"></script>
 </body>
 </html>

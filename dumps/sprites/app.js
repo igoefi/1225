@@ -31,6 +31,7 @@
   var activeFilterLabel = document.getElementById('activeFilter');
   var rows = document.getElementById('rows');
   var headerRow = document.getElementById('headerRow');
+  var spriteTable = document.getElementById('spriteTable');
   var chapterSelect = document.getElementById('spriteChapter');
   var heroChapter = document.getElementById('heroChapter');
   var wallpaperToggle = document.getElementById('wallpaperToggle');
@@ -300,6 +301,11 @@
     var filtered = baseObjects.filter(function (object) {
       return !selectedTeam || filesFor(selectedTeam, object).length > 0;
     });
+    var visibleTeamCount = data.teams.filter(function (team) {
+      return !hiddenTeamColumns[team.side];
+    }).length;
+    spriteTable.dataset.visibleTeams = String(visibleTeamCount);
+    spriteTable.style.setProperty('--visible-team-count', visibleTeamCount || 1);
     updateFilterControls(baseObjects);
     renderCoverage();
 
@@ -307,9 +313,6 @@
       '</b> из ' + data.objects.length.toLocaleString('ru-RU');
 
     if (!filtered.length) {
-      var visibleTeamCount = data.teams.filter(function (team) {
-        return !hiddenTeamColumns[team.side];
-      }).length;
       rows.innerHTML = '<tr><td class="empty" colspan="' + (visibleTeamCount + 1) +
         '"><strong>Ничего не найдено</strong><span>Измените поиск или фильтр.</span></td></tr>';
       return;
@@ -571,6 +574,43 @@
 
   var spritePan = null;
   var wheelZoomState = new WeakMap();
+  var touchTapState = new WeakMap();
+
+  function handleTouchDoubleTap(event, moved) {
+    if (event.pointerType !== 'touch' || event.isPrimary === false) return;
+    var media = event.target.closest('.sprite-media');
+    if (!media) return;
+    var viewer = media.closest('.modal-viewer');
+    var stage = viewer && viewer.querySelector('.modal-stage');
+    if (!stage) return;
+    if (moved) {
+      touchTapState.delete(viewer);
+      return;
+    }
+
+    var previous = touchTapState.get(viewer);
+    var current = {
+      time: event.timeStamp,
+      x: event.clientX,
+      y: event.clientY
+    };
+    var isDoubleTap = previous &&
+      current.time - previous.time <= 350 &&
+      Math.hypot(current.x - previous.x, current.y - previous.y) <= 36;
+
+    if (!isDoubleTap) {
+      touchTapState.set(viewer, current);
+      return;
+    }
+
+    touchTapState.delete(viewer);
+    event.preventDefault();
+    var currentZoom = Number(stage.dataset.zoom) || 1;
+    var nextZoom = Math.min(8, currentZoom * 2);
+    if (nextZoom !== currentZoom) {
+      applyViewerZoom(viewer, nextZoom, pointerZoomFocus(viewer, event));
+    }
+  }
 
   previewGrid.addEventListener('pointerdown', function (event) {
     var media = event.target.closest('.sprite-media');
@@ -617,7 +657,13 @@
     }
   }
 
-  previewGrid.addEventListener('pointerup', finishSpritePan);
+  previewGrid.addEventListener('pointerup', function (event) {
+    var moved = Boolean(spritePan &&
+      spritePan.pointerId === event.pointerId &&
+      spritePan.moved);
+    handleTouchDoubleTap(event, moved);
+    finishSpritePan(event);
+  });
   previewGrid.addEventListener('pointercancel', finishSpritePan);
   previewGrid.addEventListener('lostpointercapture', finishSpritePan);
   previewGrid.addEventListener('dragstart', function (event) {

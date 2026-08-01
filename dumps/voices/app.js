@@ -9,10 +9,11 @@
   };
   var currentChapter = 5;
   var data = DATASETS[currentChapter] || { chapter: currentChapter, objects: [], team: '' };
-  var objects = data.objects || [];
+  var baseObjects = data.objects || [];
   var teams = normalizeTeams(data);
-  var originalTracks = new Set(data.originalObjects || objects);
-  var japaneseTracks = new Set(data.japaneseObjects || objects);
+  var objects = mergeDatasetObjects(baseObjects, teams);
+  var originalTracks = new Set(data.originalObjects || baseObjects);
+  var japaneseTracks = new Set(data.japaneseObjects || baseObjects);
   var sharedJapaneseByChapter = {
     1: data.sharedJapanese || [],
     5: [
@@ -111,6 +112,20 @@
       });
       return { name: team.name, side: team.side, objectSet: new Set(teamObjectList), trackMap: trackMap };
     });
+  }
+
+  function mergeDatasetObjects(sourceObjects, normalizedTeams) {
+    var merged = [];
+    var seen = new Set();
+    function add(object) {
+      object = String(object || '');
+      if (!object || seen.has(object)) return;
+      seen.add(object);
+      merged.push(object);
+    }
+    (sourceObjects || []).forEach(add);
+    normalizedTeams.forEach(function (team) { team.objectSet.forEach(add); });
+    return merged;
   }
 
   function teamFilesForObject(team, object) {
@@ -307,10 +322,11 @@
     if (!nextData) return;
     currentChapter = nextChapter;
     data = nextData;
-    objects = data.objects || [];
+    baseObjects = data.objects || [];
     teams = normalizeTeams(data);
-    originalTracks = new Set(data.originalObjects || objects);
-    japaneseTracks = new Set(data.japaneseObjects || objects);
+    objects = mergeDatasetObjects(baseObjects, teams);
+    originalTracks = new Set(data.originalObjects || baseObjects);
+    japaneseTracks = new Set(data.japaneseObjects || baseObjects);
     var sharedJapanese = data.sharedJapanese === true
       ? objects
       : (data.sharedJapanese || sharedJapaneseByChapter[currentChapter] || []);

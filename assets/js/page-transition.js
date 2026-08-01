@@ -2,6 +2,16 @@
   var de = document.documentElement;
   var FADE = 450;
   var strictPreload = de.classList.contains('pt-strict');
+  var generalProgress = !strictPreload;
+  var progressText = null;
+  var trackedUrls = {};
+  var loadedUrls = {};
+  var trackedTotal = 0;
+  var loadedTotal = 0;
+  var mutationObserver = null;
+  var resourceObserver = null;
+  var revealGuard = null;
+  var pageComplete = document.readyState === 'complete';
   var GIF_HISTORY_KEY = 'pt-gif-history-v1';
   var GIF_HISTORY_SIZE = 5;
   var CHAPTER_TRANSITION_KEY = 'dess1225:chapter-transition';
@@ -17,6 +27,146 @@
     '31-queen-1-n-qWNP1ZH6tD6QbRQN.gif': true,
     '31-queen-1-n-qWNP1ZH6tD6QbRQN-61114e.gif': true
   };
+
+  function injectProgressStyle() {
+    if (document.getElementById('pt-progress-style')) return;
+    var style = document.createElement('style');
+    style.id = 'pt-progress-style';
+    style.textContent =
+      '#pt-progress{position:fixed;left:50%;top:calc(50% + 92px);z-index:2147483602;display:grid;justify-items:center;gap:10px;min-width:190px;transform:translateX(-50%);color:#fff;font:14px/1.2 "Courier New",monospace;text-align:center;opacity:1;transition:opacity .45s ease;pointer-events:none}' +
+      'html.pt-anim.pt-loaded #pt-progress{opacity:0;pointer-events:none}' +
+      'html.pt-anim.pt-gone #pt-progress{display:none}' +
+      '@media(prefers-reduced-motion:reduce){#pt-progress{transition:opacity .12s linear}}';
+    (document.head || de).appendChild(style);
+  }
+
+  function ensureProgress() {
+    var progress = document.getElementById('pt-progress');
+    if (!progress) {
+      progress = document.createElement('div');
+      progress.id = 'pt-progress';
+      progress.setAttribute('role', 'status');
+      progress.setAttribute('aria-live', 'polite');
+      progress.innerHTML = '<span></span>';
+      de.appendChild(progress);
+    }
+    progressText = progress.querySelector('span');
+  }
+
+  function progressUrl(value) {
+    if (!value) return '';
+    try {
+      var url = new URL(String(value), document.baseURI);
+      if (!/^https?:$/.test(url.protocol)) return '';
+      url.hash = '';
+      return url.href;
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function updateProgress() {
+    if (!progressText) return;
+    progressText.textContent = trackedTotal
+      ? 'ЗАГРУЗКА ' + Math.min(loadedTotal, trackedTotal) + ' / ' + trackedTotal
+      : 'ЗАГРУЗКА…';
+  }
+
+  function markLoaded(url) {
+    if (!url || !trackedUrls[url] || loadedUrls[url]) return;
+    loadedUrls[url] = true;
+    loadedTotal += 1;
+    updateProgress();
+  }
+
+  function trackUrl(value, node) {
+    var url = progressUrl(value);
+    if (!url) return;
+    if (!trackedUrls[url]) {
+      trackedUrls[url] = true;
+      trackedTotal += 1;
+      updateProgress();
+    }
+    if (!node || node.__ptProgressBound) return;
+    node.__ptProgressBound = true;
+    node.addEventListener('load', function () { markLoaded(url); }, { once: true });
+    node.addEventListener('error', function () { markLoaded(url); }, { once: true });
+    if ((node.tagName === 'IMG' && node.complete) || (node.tagName === 'LINK' && node.sheet)) {
+      markLoaded(url);
+    }
+  }
+
+  function scanResources(root) {
+    if (!root || root.nodeType !== 1) return;
+    var nodes = [];
+    if (root.matches && root.matches('script[src],link[href],img[src],audio[src],video[src],source[src],iframe[src]')) {
+      nodes.push(root);
+    }
+    if (root.querySelectorAll) {
+      nodes = nodes.concat(Array.prototype.slice.call(
+        root.querySelectorAll('script[src],link[href],img[src],audio[src],video[src],source[src],iframe[src]'),
+      ));
+    }
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      if (node.id === 'pt-gif') continue;
+      trackUrl(node.src || node.href, node);
+    }
+  }
+
+  function markPerformanceEntries(entries) {
+    for (var i = 0; i < entries.length; i++) {
+      var url = progressUrl(entries[i].name);
+      if (!url) continue;
+      trackUrl(url);
+      markLoaded(url);
+    }
+  }
+
+  function finishProgressTracking() {
+    pageComplete = true;
+    markPerformanceEntries(performance.getEntriesByType ? performance.getEntriesByType('resource') : []);
+    loadedTotal = trackedTotal;
+    updateProgress();
+    if (mutationObserver) mutationObserver.disconnect();
+    if (resourceObserver) resourceObserver.disconnect();
+    if (revealGuard) revealGuard.disconnect();
+  }
+
+  function startGeneralProgress() {
+    if (!generalProgress) return;
+    injectProgressStyle();
+    ensureProgress();
+    scanResources(document.documentElement);
+    markPerformanceEntries(performance.getEntriesByType ? performance.getEntriesByType('resource') : []);
+
+    if (window.MutationObserver) {
+      mutationObserver = new MutationObserver(function (records) {
+        for (var i = 0; i < records.length; i++) {
+          for (var j = 0; j < records[i].addedNodes.length; j++) scanResources(records[i].addedNodes[j]);
+        }
+      });
+      mutationObserver.observe(document.documentElement, { childList: true, subtree: true });
+
+      revealGuard = new MutationObserver(function () {
+        if (!pageComplete && de.classList.contains('pt-loaded')) {
+          de.classList.remove('pt-loaded');
+          de.classList.remove('pt-gone');
+        }
+      });
+      revealGuard.observe(de, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    if (window.PerformanceObserver) {
+      try {
+        resourceObserver = new PerformanceObserver(function (list) {
+          markPerformanceEntries(list.getEntries());
+        });
+        resourceObserver.observe({ entryTypes: ['resource'] });
+      } catch (_) {}
+    }
+    updateProgress();
+  }
 
   if (skipEntryGif) {
     de.classList.add('pt-loaded');
@@ -112,8 +262,10 @@
   }
   if (document.body) injectGif();
   else document.addEventListener('DOMContentLoaded', injectGif);
+  startGeneralProgress();
 
   function hide() {
+    if (generalProgress) finishProgressTracking();
     de.classList.add('pt-loaded');
     if (de.__ptT) clearTimeout(de.__ptT);
     de.__ptT = setTimeout(function () { de.classList.add('pt-gone'); }, FADE + 80);

@@ -33,7 +33,8 @@
     var style = document.createElement('style');
     style.id = 'pt-progress-style';
     style.textContent =
-      '#pt-progress{position:fixed;left:50%;top:calc(50% + 92px);z-index:2147483602;display:grid;justify-items:center;gap:10px;min-width:190px;transform:translateX(-50%);color:#fff;font:14px/1.2 "Courier New",monospace;text-align:center;opacity:1;transition:opacity .45s ease;pointer-events:none}' +
+      '@font-face{font-family:PTDessMain;src:url("' + base + 'assets/fonts/main.ttf") format("truetype");font-display:swap}' +
+      '#pt-progress{position:fixed;left:50%;top:calc(50% + 92px);z-index:2147483602;display:grid;justify-items:center;gap:10px;min-width:190px;transform:translateX(-50%);color:#fff;font:14px/1.2 DessMain,PTDessMain,"Courier New",monospace;text-align:center;opacity:1;transition:opacity .45s ease;pointer-events:none}' +
       'html.pt-anim.pt-loaded #pt-progress{opacity:0;pointer-events:none}' +
       'html.pt-anim.pt-gone #pt-progress{display:none}' +
       '@media(prefers-reduced-motion:reduce){#pt-progress{transition:opacity .12s linear}}';

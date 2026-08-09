@@ -230,17 +230,39 @@ async function submitVote() {
 
   submitButton.disabled = true;
   setStatus("Отправка...");
+
+  const body = JSON.stringify({
+    ranking: state.selected,
+    page: window.location.href,
+    commit: window.localStorage.getItem("dess1225:site-commit") || "",
+    language: navigator.language || "",
+  });
+
+  let response;
   try {
-    const response = await fetch(`${API_BASE}/api/dojo/vote`, {
+    response = await fetch(`${API_BASE}/api/dojo/vote`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        ranking: state.selected,
-        page: window.location.href,
-        commit: window.localStorage.getItem("dess1225:site-commit") || "",
-        language: navigator.language || "",
-      }),
+      body,
     });
+  } catch (_) {
+    setStatus("Сервер просыпается, подождите...");
+    await new Promise((r) => setTimeout(r, 12000));
+    setStatus("Отправка...");
+    try {
+      response = await fetch(`${API_BASE}/api/dojo/vote`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body,
+      });
+    } catch (retryError) {
+      setStatus(retryError.message || "Не удалось отправить голос.");
+      submitButton.disabled = false;
+      return;
+    }
+  }
+
+  try {
     const data = await response.json().catch(() => ({}));
     if (!response.ok || data.ok === false) {
       throw new Error(data.error || `HTTP ${response.status}`);

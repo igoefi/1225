@@ -1,4 +1,4 @@
-const API_BASE = window.DOJO_API_BASE || (location.origin + '/.api');
+const API_BASE = window.DOJO_API_BASE || 'https://api-for-dess1225.onrender.com';
 
 const cp = (...points) => String.fromCodePoint(...points);
 

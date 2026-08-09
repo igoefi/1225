@@ -4,6 +4,16 @@
   const REPOSITORY = 'Desss1225/1225';
   const COMMIT_API = `https://api.github.com/repos/${REPOSITORY}/commits/main`;
   const FEEDBACK_API = 'https://api-for-dess1225.onrender.com';
+  const FEEDBACK_API_RU = 'https://dtrg.ru/dess-api-web-site';
+
+  async function feedbackFetch(path, options) {
+    try {
+      const res = await fetch(FEEDBACK_API_RU + path, { ...options, signal: AbortSignal.timeout(7000) });
+      return res;
+    } catch (_) {
+      return fetch(FEEDBACK_API + path, options);
+    }
+  }
   const COMMIT_KEY = 'dess1225:site-commit';
   const COMMIT_SHORT_KEY = 'dess1225:site-commit-short';
   const COMMIT_CHECKED_KEY = 'dess1225:site-commit-checked-at';
@@ -149,7 +159,7 @@
     feedbackSubmit.disabled = true;
     setFeedbackStatus('Отправка...');
     try {
-      const response = await fetch(`${FEEDBACK_API}/api/feedback`, {
+      const response = await feedbackFetch(`/api/feedback`, {
         method: 'POST',
         mode: 'cors',
         cache: 'no-store',

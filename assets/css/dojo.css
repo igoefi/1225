@@ -1,0 +1,285 @@
+@font-face {
+  font-family: "DessMain";
+  src: url("../fonts/main.ttf") format("truetype");
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: "DessMain", "Courier New", monospace;
+  image-rendering: pixelated;
+}
+
+button {
+  font: inherit;
+}
+
+.dojo-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.dojo-gate {
+  display: grid;
+  place-items: center;
+}
+
+.dojo-screen[data-state="vote"] .dojo-gate {
+  display: none;
+}
+
+.dojo-screen[data-state="gate"] .dojo-vote {
+  display: none;
+}
+
+.dojo-sprite-button {
+  width: min(58vw, 342px);
+  aspect-ratio: 114 / 104;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  image-rendering: pixelated;
+}
+
+.dojo-sprite-button img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.dojo-sprite-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 10px;
+}
+
+.dojo-vote {
+  width: min(100vw, 980px);
+  max-height: 100vh;
+  max-height: 100dvh;
+  padding: clamp(16px, 4vh, 34px) clamp(14px, 4vw, 32px);
+  overflow: auto;
+}
+
+.dojo-question {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.dojo-question h1 {
+  margin: 0;
+  font-size: clamp(20px, 3.2vw, 34px);
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.dojo-progress {
+  display: grid;
+  gap: 6px;
+  margin: 0 auto 18px;
+  max-width: 760px;
+}
+
+.dojo-progress-row {
+  display: grid;
+  grid-template-columns: 34px minmax(112px, 220px) minmax(120px, 1fr) 54px;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  color: #f7f7f7;
+  text-transform: uppercase;
+  font-size: 15px;
+}
+
+.dojo-sticker {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 28px;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.dojo-progress-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dojo-bar {
+  font-family: "DessMain", "Courier New", monospace;
+  font-size: 15px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  color: #fff;
+}
+
+.dojo-progress-score {
+  text-align: right;
+  color: #f7f7f7;
+  font-size: 13px;
+  min-width: 32px;
+}
+
+.dojo-ranking {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(300px, 1.2fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.dojo-selected {
+  min-height: 312px;
+  margin: 0;
+  padding: 10px 10px 10px 34px;
+  border: 2px solid #fff;
+  list-style-position: outside;
+}
+
+.dojo-selected li {
+  min-height: 24px;
+  margin: 2px 0;
+  padding-left: 4px;
+  line-height: 1.25;
+}
+
+.dojo-empty {
+  margin: 0;
+  color: #8f8f8f;
+  list-style: none;
+}
+
+.dojo-bosses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dojo-boss {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: 8px;
+  min-height: 45px;
+  padding: 6px 8px;
+  border: 2px solid #fff;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.dojo-boss:hover,
+.dojo-boss:focus-visible {
+  background: #fff;
+  color: #000;
+}
+
+.dojo-boss[disabled] {
+  border-color: #555;
+  color: #6d6d6d;
+  cursor: default;
+  opacity: 0.72;
+}
+
+.dojo-boss[disabled]:hover {
+  background: #000;
+  color: #6d6d6d;
+}
+
+.dojo-boss-name {
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+  font-size: 14px;
+}
+
+.dojo-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.dojo-secondary,
+.dojo-submit {
+  min-width: 126px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border: 2px solid #fff;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+.dojo-submit {
+  background: #fff;
+  color: #000;
+}
+
+.dojo-secondary:hover,
+.dojo-secondary:focus-visible,
+.dojo-submit:hover,
+.dojo-submit:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff;
+}
+
+.dojo-secondary:disabled,
+.dojo-submit:disabled {
+  border-color: #555;
+  color: #6d6d6d;
+  background: #000;
+  cursor: default;
+  box-shadow: none;
+}
+
+.dojo-status {
+  min-height: 22px;
+  margin: 10px 0 0;
+  color: #cfcfcf;
+  text-align: center;
+  line-height: 1.35;
+}
+
+@media (max-width: 720px) {
+  .dojo-vote {
+    max-height: none;
+  }
+
+  .dojo-progress-row {
+    grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr) 48px;
+    gap: 6px;
+  }
+
+  .dojo-ranking {
+    grid-template-columns: 1fr;
+  }
+
+  .dojo-selected {
+    min-height: 120px;
+  }
+
+  .dojo-bosses {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Голосование за самого сложного босса">
+  <title>Dojo</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preload" href="assets/fonts/main.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/dojo.css?v=20260809-dojo4">
+  <script>
+    (function(){
+      try{
+        var h=location.hostname,p=location.port;
+        if((h==='127.0.0.1'||h==='localhost')&&(p==='5500'||p==='5501'))window.DOJO_API_BASE='https://api-for-dess1225.onrender.com';
+      }catch(e){}
+    })();
+  </script>
+  <script src="assets/js/dojo.js?v=20260809-dojo4" defer></script>
+</head>
+<body>
+  <main class="dojo-screen" data-state="gate">
+    <audio id="dojo-music" src="assets/audio/dojo/pirate-dojo.ogg" preload="auto" loop></audio>
+
+    <section class="dojo-gate" aria-label="Dojo">
+      <button class="dojo-sprite-button" type="button" aria-label="Войти в dojo">
+        <img src="assets/images/dojo/spr_castle_dojo_base_0.png" alt="" width="114" height="104" decoding="async">
+      </button>
+    </section>
+
+    <section class="dojo-vote" aria-labelledby="dojo-title" hidden>
+      <div class="dojo-question">
+        <h1 id="dojo-title">Кто принёс вам больше всего страданий?</h1>
+      </div>
+
+      <div class="dojo-progress" id="dojo-progress" aria-label="Текущие итоги"></div>
+
+      <div class="dojo-ranking">
+        <ol class="dojo-selected" id="dojo-selected" aria-label="Ваш порядок боссов"></ol>
+        <div class="dojo-bosses" id="dojo-bosses" aria-label="Выбор боссов"></div>
+      </div>
+
+      <div class="dojo-actions">
+        <button class="dojo-secondary" type="button" id="dojo-clear" disabled>Сброс</button>
+        <button class="dojo-submit" type="button" id="dojo-submit" hidden>Отправить</button>
+      </div>
+
+      <p class="dojo-status" id="dojo-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

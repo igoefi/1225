@@ -1,4 +1,14 @@
 const API_BASE = window.DOJO_API_BASE || 'https://api-for-dess1225.onrender.com';
+const API_BASE_RU = 'https://dtrg.ru/dess-api-web-site';
+
+async function apiFetch(path, options) {
+  try {
+    const res = await fetch(API_BASE_RU + path, { ...options, signal: AbortSignal.timeout(7000) });
+    return res;
+  } catch (_) {
+    return fetch(API_BASE + path, options);
+  }
+}
 
 const cp = (...points) => String.fromCodePoint(...points);
 
@@ -65,7 +75,9 @@ function getCharWidth() {
 function updateBarText(barEl) {
   const percent = Number(barEl.dataset.percent) || 0;
   const charW = getCharWidth();
-  const total = Math.max(4, Math.floor(barEl.offsetWidth / charW));
+  const width = barEl.offsetWidth;
+  if (width < 4) return;
+  const total = Math.max(4, Math.floor(width / charW));
   const filled = Math.round((percent / 100) * total);
   barEl.textContent = "▓".repeat(filled) + "░".repeat(total - filled);
 }
@@ -104,7 +116,7 @@ function renderProgress() {
       return row;
     }),
   );
-  requestAnimationFrame(updateAllBars);
+  requestAnimationFrame(() => requestAnimationFrame(updateAllBars));
 }
 
 function renderSelected() {
@@ -165,7 +177,7 @@ function setStatus(message) {
 
 async function loadResults() {
   try {
-    const response = await fetch(`${API_BASE}/api/dojo/results`, {
+    const response = await apiFetch(`/api/dojo/results`, {
       headers: { accept: "application/json" },
       cache: "no-store",
     });
@@ -240,7 +252,7 @@ async function submitVote() {
 
   let response;
   try {
-    response = await fetch(`${API_BASE}/api/dojo/vote`, {
+    response = await apiFetch(`/api/dojo/vote`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body,
@@ -250,7 +262,7 @@ async function submitVote() {
     await new Promise((r) => setTimeout(r, 12000));
     setStatus("Отправка...");
     try {
-      response = await fetch(`${API_BASE}/api/dojo/vote`, {
+      response = await apiFetch(`/api/dojo/vote`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body,

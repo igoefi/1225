@@ -5,7 +5,7 @@
   const CHAPTER_TRANSITION_KEY = 'dess1225:chapter-transition';
   const SOUND_MUTED_KEY = 'dess1225:sound-muted';
   const MASTER_VOLUME = 0.5;
-  const SELECTABLE_CHAPTERS = 3;
+  const SELECTABLE_CHAPTERS = 6;
   const CHAPTERS = [
     { number: 1, icon: 1, title: 'Редактор сохранений', route: 'save-editor/editor.html' },
     { number: 2, icon: 2, title: 'Дамп UTDR', route: 'dumps/deltarune/deltarune.html' },

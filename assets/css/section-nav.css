@@ -143,13 +143,6 @@
   box-shadow: 0 1px 0 rgba(255, 255, 255, .08);
 }
 
-.dess-section-nav--about {
-  --section-nav-bg: #000;
-  --section-nav-active: #fff;
-  --section-nav-hover: #fff;
-  box-shadow: none;
-}
-
 .dess-section-nav + .sub-screen {
   min-height: calc(100vh - 48px);
 }

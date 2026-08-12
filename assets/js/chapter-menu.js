@@ -5,11 +5,12 @@
   const CHAPTER_TRANSITION_KEY = 'dess1225:chapter-transition';
   const SOUND_MUTED_KEY = 'dess1225:sound-muted';
   const MASTER_VOLUME = 0.5;
+  const SELECTABLE_CHAPTERS = 3;
   const CHAPTERS = [
     { number: 1, icon: 1, title: 'Редактор сохранений', route: 'save-editor/editor.html' },
     { number: 2, icon: 2, title: 'Дамп UTDR', route: 'dumps/deltarune/deltarune.html' },
     { number: 3, icon: 3, title: 'Заметки', route: 'notes.html' },
-    { number: 4, icon: 5, title: 'О проекте', route: 'about.html' },
+    { number: 4, icon: 0, title: '- -', locked: true },
     { number: 5, icon: 0, title: '- -', locked: true },
     { number: 6, icon: 0, title: '- -', locked: true },
     { number: 7, icon: 0, title: '- -', locked: true }
@@ -360,7 +361,7 @@
   const navigate = direction => {
     if (confirming) return;
     const next = selected + direction;
-    if (next < 0 || next >= 4) {
+    if (next < 0 || next >= SELECTABLE_CHAPTERS) {
       return;
     }
     selected = next;
@@ -458,7 +459,7 @@
       toggleSound();
       return;
     }
-    for (let index = 0; index < 4; index += 1) {
+    for (let index = 0; index < SELECTABLE_CHAPTERS; index += 1) {
       const y = rowY(index);
       if (point.y < y + 8 || point.y > y + 70) continue;
       if (focus !== 'list' || selected !== index) {
@@ -526,7 +527,7 @@
   addEventListener('resize', resize, { passive: true });
 
   Promise.all([
-    ...['heart', 'icon-0', 'icon-1', 'icon-2', 'icon-3', 'icon-5'].map(loadImage),
+    ...['heart', 'icon-0', 'icon-1', 'icon-2', 'icon-3'].map(loadImage),
     ...SOUND_NAMES.map(loadAudio),
     document.fonts ? document.fonts.load('24px DessMain') : Promise.resolve()
   ]).then(() => {

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title></title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preload" href="assets/fonts/main.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/soul.css?v=20260812-soul1">
+  <script type="module" src="assets/js/soul.js?v=20260812-soul2"></script>
+</head>
+<body>
+  <main class="soul-screen" data-mode="wait" data-closed="false">
+    <section class="soul-stage">
+      <div class="soul-cooldown" id="soul-cooldown" hidden aria-live="polite"></div>
+
+      <div class="soul-result" id="soul-result" hidden>РЕЗУЛЬТАТ ПОЛУЧЕН</div>
+
+      <div class="soul-wait" id="soul-wait" tabindex="0" aria-describedby="soul-wait-countdown">
+        14.08.26
+        <span class="soul-wait-tooltip" id="soul-wait-countdown" role="tooltip">00:00:00</span>
+      </div>
+
+      <div class="soul-workbench">
+        <div class="soul-editor" id="soul-editor"></div>
+        <div class="soul-palette" id="soul-palette"></div>
+      </div>
+
+      <div class="soul-tools">
+        <button class="soul-button soul-off" id="soul-off" type="button" hidden>OFF ARG</button>
+      </div>
+
+      <p class="soul-status" id="soul-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>
